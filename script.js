@@ -1,10 +1,26 @@
- 
+
+function limitarPorFrame(funcao) {
+    let aguardando = false;
+
+    return () => {
+        if (aguardando) return;
+
+        aguardando = true;
+
+        requestAnimationFrame(() => {
+            aguardando = false;
+            funcao();
+        });
+    };
+}
+
+
 /* ========================================
    1. ANIMAÇÕES DE ENTRADA
 ======================================== */
 
 const elementosEntrada = document.querySelectorAll(
-    'section, .seção, .card, .sentido-sismico'
+    'section, .secao, .card, .sentido-sismico'
 );
 
 if ('IntersectionObserver' in window) {
@@ -48,8 +64,10 @@ function atualizarProgresso() {
     barraProgresso.style.width = porcentagem + '%';
 }
 
-window.addEventListener('scroll', atualizarProgresso);
-window.addEventListener('resize', atualizarProgresso);
+const atualizarProgressoSuave = limitarPorFrame(atualizarProgresso);
+
+window.addEventListener('scroll', atualizarProgressoSuave, { passive: true });
+window.addEventListener('resize', atualizarProgressoSuave);
 atualizarProgresso();
 
 
@@ -79,6 +97,8 @@ if (modalElemento && window.bootstrap?.Modal) {
 
             document.getElementById('modalTitulo').textContent = titulo;
             document.getElementById('modalDescricao').textContent = descricao;
+            document.getElementById('modalOrigem').textContent =
+                card.closest('.secao')?.querySelector('h2')?.textContent.trim() || '';
 
             const imagemModal = document.getElementById('modalImagem');
 
@@ -111,7 +131,7 @@ let modoSismicoAtivo = false;
 let intervaloOndas = null;
 let temporizadorSismico = null;
 
-const DURACAO_MODO = 5000;
+const DURACAO_MODO = 8000;
 const DURACAO_ONDA = 2600;
 const INTERVALO_ENTRE_ONDAS = 800;
 const DURACAO_BRILHO = 1000;
@@ -126,8 +146,11 @@ const seletoresDetectaveis = [
     '.flex',
     '.flex-img',
     '.ul-flex',
-    '.seção > h2',
+    '.secao > h2',
     '.card',
+    '.evento-tempo',
+    '.aba-habilidade',
+    '.painel-habilidade',
     '.giff-container',
     'footer'
 ].join(', ');
@@ -168,16 +191,64 @@ function destacarElemento(elemento) {
 }
 
 
+/* SOM: batida grave sintetizada com Web Audio */
+
+let audioCtx = null;
+let somLigado = true;
+
+function tocarBatida(forca) {
+    if (!somLigado) return;
+
+    try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const t = audioCtx.currentTime;
+        const oscilador = audioCtx.createOscillator();
+        const ganho = audioCtx.createGain();
+
+        oscilador.type = 'sine';
+        oscilador.frequency.setValueAtTime(110, t);
+        oscilador.frequency.exponentialRampToValueAtTime(38, t + 0.4);
+
+        ganho.gain.setValueAtTime(forca, t);
+        ganho.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+
+        oscilador.connect(ganho).connect(audioCtx.destination);
+        oscilador.start(t);
+        oscilador.stop(t + 0.6);
+    } catch (erro) {
+        /* sem áudio disponível: segue sem som */
+    }
+}
+
+const botaoSom = document.getElementById('som-sismico');
+
+if (botaoSom) {
+    botaoSom.addEventListener('click', () => {
+        somLigado = !somLigado;
+        botaoSom.textContent = somLigado ? '🔊 Som ligado' : '🔇 Som desligado';
+        botaoSom.setAttribute('aria-pressed', String(somLigado));
+    });
+}
+
+
 /* CRIAR ONDAS */
 
-function criarOnda() {
+function criarOnda(
+    x = Math.random() * window.innerWidth,
+    y = Math.random() * window.innerHeight,
+    vibrar = false
+) {
     if (!modoSismicoAtivo || !camadaSismica) return;
 
     const largura = window.innerWidth;
     const altura = window.innerHeight;
 
-    const x = Math.random() * largura;
-    const y = Math.random() * altura;
+    /* vibração no celular quando o visitante "bate o pé" */
+    if (vibrar && navigator.vibrate) navigator.vibrate(40);
+
+    tocarBatida(vibrar ? 0.6 : 0.3);
 
     const onda = document.createElement('div');
 
@@ -283,7 +354,7 @@ if (botaoSismico && camadaSismica) {
         criarOnda();
 
         intervaloOndas = setInterval(
-            criarOnda,
+            () => criarOnda(),
             INTERVALO_ENTRE_ONDAS
         );
 
@@ -293,6 +364,15 @@ if (botaoSismico && camadaSismica) {
         );
     });
 }
+
+
+/* CLIQUE/TOQUE CRIA UMA ONDA NO PONTO TOCADO */
+
+document.addEventListener('click', (evento) => {
+    if (!modoSismicoAtivo || evento.target.closest('#ativar-sismico')) return;
+
+    criarOnda(evento.clientX, evento.clientY, true);
+});
 
 
 /* ========================================
@@ -310,7 +390,12 @@ if (botaoTopo) {
         );
     }
 
-    window.addEventListener('scroll', atualizarBotaoTopo);
+    window.addEventListener(
+        'scroll',
+        limitarPorFrame(atualizarBotaoTopo),
+        { passive: true }
+    );
+
     atualizarBotaoTopo();
 
     botaoTopo.addEventListener('click', () => {
@@ -318,5 +403,55 @@ if (botaoTopo) {
             top: 0,
             behavior: 'smooth'
         });
+    });
+}
+
+
+/* ========================================
+   6. LINHA DO TEMPO INTERATIVA
+======================================== */
+
+document.querySelectorAll('.evento-tempo').forEach((evento) => {
+    function alternar() {
+        const aberto = evento.classList.toggle('aberto');
+        evento.setAttribute('aria-expanded', String(aberto));
+    }
+
+    evento.addEventListener('click', alternar);
+
+    evento.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            alternar();
+        }
+    });
+});
+
+
+/* ========================================
+   7. HABILIDADES (ABAS)
+======================================== */
+
+const abasHabilidade = document.querySelectorAll('.aba-habilidade');
+
+abasHabilidade.forEach((aba) => {
+    aba.addEventListener('click', () => {
+        abasHabilidade.forEach((outra) => {
+            const ativa = outra === aba;
+            outra.classList.toggle('ativa', ativa);
+            outra.setAttribute('aria-selected', String(ativa));
+        });
+
+        document.querySelectorAll('.painel-habilidade').forEach((painel) => {
+            painel.hidden = painel.id !== 'hab-' + aba.dataset.alvo;
+        });
+    });
+});
+
+const botaoTestar = document.getElementById('testar-sismico');
+
+if (botaoTestar && botaoSismico) {
+    botaoTestar.addEventListener('click', () => {
+        if (!modoSismicoAtivo) botaoSismico.click();
     });
 }

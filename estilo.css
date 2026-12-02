@@ -1,6 +1,4 @@
 
-
-
 /* ========================================
    CONFIGURAÇÕES GERAIS
 ======================================== */
@@ -10,16 +8,31 @@
 }
 
 body {
-    background-image: url('https://i.pinimg.com/1200x/35/cd/17/35cd174e60b98652920b990305ddbe1c.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    position: relative;
+    isolation: isolate;
 
+    background: transparent;
     color: beige;
     text-align: center;
     font-size: 20px;
     margin: 0;
+}
+
+/* Imagem de fundo independente (permite aplicar
+   preto e branco só nela no Sentido Sísmico) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("https://i.pinimg.com/1200x/35/cd/17/35cd174e60b98652920b990305ddbe1c.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: filter 1s ease;
 }
 
 
@@ -132,11 +145,26 @@ nav li {
 
 
 /* ========================================
-   TÍTULOS
+   TÍTULOS E ESPAÇAMENTO ENTRE BLOCOS
+   (substitui os antigos <br><br> do HTML)
 ======================================== */
 
 h2 {
     color: darkseagreen;
+}
+
+section {
+    margin-bottom: 70px;
+}
+
+/* Evita que o menu fixo cubra o título ao clicar no link */
+.titulo-secao {
+    scroll-margin-top: 110px;
+    margin-bottom: 30px;
+}
+
+.centralizar {
+    margin: 40px 0;
 }
 
 
@@ -156,6 +184,7 @@ h2 {
     border-radius: 8px;
     font-size: 25px;
     padding: 15px;
+    margin: 40px 0;
 }
 
 .flex img {
@@ -169,9 +198,11 @@ h2 {
 ======================================== */
 
 .flex-img {
+    display: block;
     width: 250px;
     height: 350px;
     object-fit: cover;
+    margin: 40px auto;
 }
 
 .ul-flex {
@@ -181,6 +212,7 @@ h2 {
 
     text-align: left;
     padding: 10px;
+    margin: 40px 0;
     list-style-position: inside;
     gap: 20px;
 }
@@ -199,13 +231,13 @@ h2 {
     margin: 0 auto;
 }
 
-.seção {
+.secao {
     background-color: rgba(255, 255, 255, 0.02);
     padding: 20px;
     border-radius: 8px;
 }
 
-.seção h2 {
+.secao h2 {
     font-size: 1.4rem;
     padding-bottom: 12px;
     margin-top: 0;
@@ -315,13 +347,426 @@ footer {
     font-size: 15px;
     text-align: center;
     padding: 10px;
-    margin-top: 20px;
+    margin-top: 60px;
 }
 
 footer img {
     width: 100px;
     height: auto;
     margin-top: 10px;
+}
+
+
+/* ========================================
+   BARRA DE PROGRESSO
+======================================== */
+
+#barra-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 0%;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        seagreen,
+        darkseagreen,
+        beige
+    );
+
+    z-index: 2000;
+    transition: width 0.1s linear;
+}
+
+
+/* ========================================
+   ANIMAÇÕES DE ENTRADA
+======================================== */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   CARDS INTERATIVOS
+======================================== */
+
+.toph-app .card {
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.toph-app .card:hover {
+    transform: translateY(-10px) scale(1.02);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.45);
+
+    border-color: beige;
+}
+
+.toph-app .card .card-img {
+    transition: height 0.4s ease;
+}
+
+.toph-app .card:hover .card-img {
+    height: 200px;
+}
+
+
+/* ========================================
+   MODAL DOS CARDS
+======================================== */
+
+.modal-toph {
+    background-color: darkseagreen;
+    color: beige;
+
+    border: 2px solid beige;
+    border-radius: 15px;
+}
+
+.modal-toph .modal-title {
+    color: beige;
+    font-weight: bold;
+}
+
+.modal-toph .modal-body {
+    text-align: center;
+}
+
+.modal-toph .modal-body p {
+    margin-top: 20px;
+}
+
+.modal-toph .btn-close {
+    filter: none;
+}
+
+.modal-img {
+    width: 100%;
+    max-height: 350px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.modal-toph .btn-secondary {
+    background-color: beige;
+    color: darkgreen;
+    border: none;
+}
+
+
+/* ========================================
+   SENTIDO SÍSMICO - CAIXA E BOTÃO
+======================================== */
+
+.sentido-sismico {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: 90%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px 20px;
+
+    background: rgba(143, 188, 143, 0.90);
+    color: beige;
+
+    border: 2px solid beige;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s ease;
+}
+
+.sentido-sismico h2 {
+    color: beige;
+    margin: 0;
+    font-size: 28px;
+}
+
+.sentido-sismico p {
+    color: beige;
+    font-size: 17px;
+    margin: 0;
+}
+
+.btn-sismico {
+    padding: 13px 28px;
+
+    background: seagreen;
+    color: beige;
+
+    border: 2px solid beige;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.btn-sismico:hover {
+    background: darkseagreen;
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
+}
+
+.btn-sismico:active {
+    transform: scale(0.96);
+}
+
+.btn-sismico.ativo {
+    background: #00bcd4;
+    color: #073642;
+    border-color: #8be9ff;
+
+    box-shadow:
+        0 0 15px #00dfff,
+        0 0 30px rgba(0, 223, 255, 0.5);
+}
+
+
+/* ========================================
+   SENTIDO SÍSMICO - MODO ESCURO
+   A página escurece quase por completo e só
+   aparece o que as ondas alcançam. O filtro é
+   aplicado em cada elemento (e não no body ou
+   nos filhos diretos dele) porque um filtro no
+   pai não pode ser desfeito pelos filhos.
+======================================== */
+
+/* Fundo quase preto, com uma silhueta bem fraca */
+body.modo-sismico::before {
+    filter: grayscale(100%) brightness(0.15);
+}
+
+/* Elementos escondidos no escuro */
+body.modo-sismico header,
+body.modo-sismico .menu-toph,
+body.modo-sismico .titulo-secao,
+body.modo-sismico section > p,
+body.modo-sismico section > .centralizar,
+body.modo-sismico .caract-layout > .flex-img,
+body.modo-sismico .caract-layout > .ul-flex,
+body.modo-sismico .aba-habilidade,
+body.modo-sismico .painel-habilidade,
+body.modo-sismico section > .flex,
+body.modo-sismico section > .flex-img,
+body.modo-sismico section > .ul-flex,
+body.modo-sismico .secao > h2,
+body.modo-sismico .card,
+body.modo-sismico .evento-tempo,
+body.modo-sismico .giff-container,
+body.modo-sismico #voltar-topo,
+body.modo-sismico #barra-progresso,
+body.modo-sismico footer {
+    filter: grayscale(100%) brightness(0.1);
+
+    /* o contorno transparente permite desvanecer o brilho ao sair */
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+
+    /* sair do brilho devagar: o "eco" da vibração */
+    transition:
+        filter 0.9s ease,
+        box-shadow 0.9s ease,
+        outline-color 0.9s ease;
+}
+
+/* A caixa do botão fica um pouco visível para dar para desativar */
+body.modo-sismico .sentido-sismico {
+    filter: brightness(0.55);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+
+    transition:
+        filter 0.9s ease,
+        box-shadow 0.9s ease,
+        outline-color 0.9s ease;
+}
+
+/* Textos e imagens também desvanecem suavemente */
+body.modo-sismico :is(h1, h2, h3, p, a, li, span) {
+    transition: color 0.9s ease, text-shadow 0.9s ease;
+}
+
+body.modo-sismico img {
+    transition: filter 0.9s ease;
+}
+
+
+/* ========================================
+   SENTIDO SÍSMICO - ONDAS
+======================================== */
+
+#efeito-sismico {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1040;
+    filter: none !important;
+}
+
+.onda-sismica {
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    border: 4px solid #8be9ff;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    box-shadow:
+        0 0 15px #00dfff,
+        0 0 30px #00dfff,
+        inset 0 0 15px #00dfff;
+
+    animation: onda-sismica 2.6s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes onda-sismica {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(var(--escala-final, 20));
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   SENTIDO SÍSMICO - ELEMENTOS DETECTADOS
+======================================== */
+
+.elemento-detectado {
+    filter: none !important;
+
+    outline: 2px solid #8be9ff !important;
+    outline-offset: 2px;
+
+    box-shadow:
+        0 0 12px #00dfff,
+        0 0 25px rgba(0, 223, 255, 0.8) !important;
+
+    transition: all 0.3s ease;
+}
+
+/* Aparece rápido ao ser tocado pela onda (a saída é lenta, definida no modo escuro) */
+html body.modo-sismico .elemento-detectado,
+html body.modo-sismico .elemento-detectado :is(h1, h2, h3, p, a, li, span, img) {
+    transition-duration: 0.25s;
+}
+
+/* Textos ficam ciano quando detectados */
+.elemento-detectado h1,
+.elemento-detectado h2,
+.elemento-detectado h3,
+.elemento-detectado p,
+.elemento-detectado a,
+.elemento-detectado li,
+.elemento-detectado span {
+    color: #8be9ff !important;
+    text-shadow: 0 0 8px #00dfff;
+}
+
+/* Imagens recebem uma tonalidade azul */
+.elemento-detectado img {
+    filter: grayscale(100%) sepia(100%) saturate(500%)
+            hue-rotate(145deg) brightness(1.1);
+}
+
+
+/* ========================================
+   VOLTAR AO TOPO
+======================================== */
+
+#voltar-topo {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: darkseagreen;
+    color: beige;
+
+    border: 2px solid beige;
+    border-radius: 50%;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    z-index: 1050;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+#voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#voltar-topo:hover {
+    background: seagreen;
+    color: white;
+    transform: translateY(-5px);
 }
 
 
@@ -379,543 +824,8 @@ footer img {
     }
 }
 
-/* ========================================
-   1. BARRA DE PROGRESSO
-======================================== */
-
-#barra-progresso {
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    width: 0%;
-    height: 5px;
-
-    background: linear-gradient(
-        90deg,
-        seagreen,
-        darkseagreen,
-        beige
-    );
-
-    z-index: 2000;
-    transition: width 0.1s linear;
-}
-
-
-/* ========================================
-   2. ANIMAÇÕES DE ENTRADA
-======================================== */
-
-.revelar {
-    opacity: 0;
-    transform: translateY(35px);
-
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.revelar.visivel {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* ========================================
-   3. CARDS INTERATIVOS
-======================================== */
-
-.toph-app .card {
-    cursor: pointer;
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
-}
-
-.toph-app .card:hover {
-    transform: translateY(-10px) scale(1.02);
-
-    box-shadow:
-        0 12px 25px rgba(0, 0, 0, 0.45);
-
-    border-color: beige;
-}
-
-.toph-app .card .card-img {
-    transition: height 0.4s ease;
-}
-
-.toph-app .card:hover .card-img {
-    height: 200px;
-}
-
-
-/* ========================================
-   4. MODAL DOS CARDS
-======================================== */
-
-.modal-toph {
-    background-color: darkseagreen;
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 15px;
-}
-
-.modal-toph .modal-title {
-    color: beige;
-    font-weight: bold;
-}
-
-.modal-toph .modal-body {
-    text-align: center;
-}
-
-.modal-toph .modal-body p {
-    margin-top: 20px;
-}
-
-.modal-toph .btn-close {
-    filter: none;
-}
-
-.modal-img {
-    width: 100%;
-    max-height: 350px;
-
-    object-fit: cover;
-
-    border-radius: 10px;
-    box-shadow: none;
-}
-
-.modal-toph .btn-secondary {
-    background-color: beige;
-    color: darkgreen;
-    border: none;
-}
-
-
-
-
-/* ========================================
-   5. ACESSIBILIDADE
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .revelar,
-    .toph-app .card,
-    .btn-sismico,
-    #voltar-topo {
-        transition: none;
-    }
-
-    .onda-sismica {
-        animation: none;
-        display: none;
-    }
-
-    .revelar {
-        opacity: 1;
-        transform: none;
-    }
-
-}
-
-/* MODO SENTIDO SÍSMICO */
-
-/* Transição da tela */
-body {
-    transition: filter 1s ease;
-}
-
-/* Preto e branco */
-body.modo-sismico > *:not(#efeito-sismico) {
-    filter: grayscale(100%);
-}
-
-/* ========================================
-   SENTIDO SÍSMICO
-======================================== */
-
-/* Fundo original da página */
-body {
-    position: relative;
-    isolation: isolate;
-    background: transparent;
-}
-
-/* Imagem de fundo independente */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image: url("https://i.pinimg.com/1200x/35/cd/17/35cd174e60b98652920b990305ddbe1c.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    transition: filter 1s ease;
-}
-
-
-/* Elementos do site em preto e branco */
-body.modo-sismico header,
-body.modo-sismico .menu-toph,
-body.modo-sismico .sentido-sismico,
-body.modo-sismico .titulo-secao,
-body.modo-sismico section > p,
-body.modo-sismico section > .centralizar,
-body.modo-sismico section > .flex,
-body.modo-sismico section > .flex-img,
-body.modo-sismico section > .ul-flex,
-body.modo-sismico .seção > h2,
-body.modo-sismico .card,
-body.modo-sismico .giff-container,
-body.modo-sismico footer {
-    filter: grayscale(100%);
-    transition: filter 0.3s ease;
-}
-
-/* Camada das ondas */
-#efeito-sismico {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1040;
-    filter: none !important;
-}
-
-/* Ondas azul-ciano */
-.onda-sismica {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-
-    border: 4px solid #8be9ff;
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%) scale(0);
-
-    box-shadow:
-        0 0 15px #00dfff,
-        0 0 30px #00dfff,
-        inset 0 0 15px #00dfff;
-
-    animation: onda-sismica 2.6s ease-out forwards;
-    will-change: transform, opacity;
-}
-
-@keyframes onda-sismica {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translate(-50%, -50%) scale(var(--escala-final, 20));
-        opacity: 0;
-    }
-}
-
-/* Elementos alcançados pelas ondas */
-.elemento-detectado {
-    filter: none !important;
-
-    outline: 2px solid #8be9ff !important;
-    outline-offset: 2px;
-
-    box-shadow:
-        0 0 12px #00dfff,
-        0 0 25px rgba(0, 223, 255, 0.8) !important;
-
-    transition:
-        filter 0.2s ease,
-        box-shadow 0.2s ease,
-        outline 0.2s ease;
-}
-
-/* Textos ficam ciano quando detectados */
-.elemento-detectado h1,
-.elemento-detectado h2,
-.elemento-detectado h3,
-.elemento-detectado p,
-.elemento-detectado a,
-.elemento-detectado li,
-.elemento-detectado span {
-    color: #8be9ff !important;
-    text-shadow: 0 0 8px rgba(0, 223, 255, 0.7);
-}
-
-/* Imagens recebem uma tonalidade azul */
-.elemento-detectado img {
-    filter: grayscale(100%) sepia(100%) saturate(500%)
-            hue-rotate(145deg) brightness(1.1);
-}
-
-/* Botão quando ativado */
-.btn-sismico.ativo {
-    background-color: #8be9ff;
-    color: #12313b;
-    border-color: #8be9ff;
-    box-shadow: 0 0 20px #8be9ff;
-}
-
-/* Respeita a preferência por movimento reduzido */
-@media (prefers-reduced-motion: reduce) {
-    .onda-sismica {
-        animation: none;
-        display: none;
-    }
-
-    body::before {
-        transition: none;
-    }
-}
-
-/* ========================================
-   SENTIDO SÍSMICO - ESTILO COMPLETO
-======================================== */
-
-/* Caixa do Sentido Sísmico */
-.sentido-sismico {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    width: 90%;
-    max-width: 650px;
-    margin: 35px auto;
-    padding: 30px 20px;
-
-    background: rgba(143, 188, 143, 0.90);
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 15px;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-
-    transition: 0.3s ease;
-}
-
-.sentido-sismico h2 {
-    color: beige;
-    margin: 0;
-    font-size: 28px;
-}
-
-.sentido-sismico p {
-    color: beige;
-    font-size: 17px;
-    margin: 0;
-}
-
-/* Botão */
-.btn-sismico {
-    padding: 13px 28px;
-
-    background: seagreen;
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 10px;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-
-    transition: all 0.3s ease;
-}
-
-.btn-sismico:hover {
-    background: darkseagreen;
-    color: white;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
-}
-
-.btn-sismico:active {
-    transform: scale(0.96);
-}
-
-/* Botão ativado */
-.btn-sismico.ativo {
-    background: #00bcd4;
-    color: #073642;
-    border-color: #8be9ff;
-
-    box-shadow:
-        0 0 15px #00dfff,
-        0 0 30px rgba(0, 223, 255, 0.5);
-}
-
-/* ========================================
-   MODO PRETO E BRANCO
-======================================== */
-
-body.modo-sismico::before {
-    filter: grayscale(100%);
-}
-
-/* Preserva o visual original e aplica
-   preto e branco aos principais elementos */
-body.modo-sismico header,
-body.modo-sismico .menu-toph,
-body.modo-sismico .flex,
-body.modo-sismico .ul-flex,
-body.modo-sismico .card,
-body.modo-sismico .giff-container,
-body.modo-sismico footer,
-body.modo-sismico .sentido-sismico {
-    filter: grayscale(100%);
-}
-
-/* ========================================
-   ONDAS SÍSMICAS
-======================================== */
-
-#efeito-sismico {
-    position: fixed;
-    inset: 0;
-
-    overflow: hidden;
-    pointer-events: none;
-
-    z-index: 1040;
-}
-
-.onda-sismica {
-    position: absolute;
-
-    width: 100px;
-    height: 100px;
-
-    border: 4px solid #8be9ff;
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%) scale(0);
-
-    box-shadow:
-        0 0 15px #00dfff,
-        0 0 30px #00dfff,
-        inset 0 0 15px #00dfff;
-
-    animation: onda-sismica 2.6s ease-out forwards;
-
-    will-change: transform, opacity;
-}
-
-@keyframes onda-sismica {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translate(-50%, -50%) scale(var(--escala-final, 20));
-        opacity: 0;
-    }
-}
-
-/* ========================================
-   ELEMENTOS DETECTADOS
-======================================== */
-
-.elemento-detectado {
-    filter: none !important;
-
-    outline: 2px solid #8be9ff !important;
-    outline-offset: 2px;
-
-    box-shadow:
-        0 0 12px #00dfff,
-        0 0 25px rgba(0, 223, 255, 0.8) !important;
-
-    transition: all 0.3s ease;
-}
-
-.elemento-detectado h1,
-.elemento-detectado h2,
-.elemento-detectado h3,
-.elemento-detectado p,
-.elemento-detectado a,
-.elemento-detectado li {
-    color: #8be9ff !important;
-    text-shadow: 0 0 8px #00dfff;
-}
-
-/* ========================================
-   VOLTAR AO TOPO
-======================================== */
-
-#voltar-topo {
-    position: fixed;
-
-    bottom: 25px;
-    right: 25px;
-
-    width: 50px;
-    height: 50px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: darkseagreen;
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 50%;
-
-    font-size: 25px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-
-    z-index: 1050;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-
-    transition: all 0.3s ease;
-}
-
-#voltar-topo.visivel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-#voltar-topo:hover {
-    background: seagreen;
-    color: white;
-    transform: translateY(-5px);
-}
-
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
 @media (max-width: 600px) {
+
     .sentido-sismico {
         padding: 22px 15px;
     }
@@ -934,5 +844,227 @@ body.modo-sismico .sentido-sismico {
         height: 45px;
         right: 15px;
         bottom: 15px;
+    }
+}
+
+
+/* ========================================
+   ACESSIBILIDADE: MOVIMENTO REDUZIDO
+   (fica no fim do arquivo para vencer as
+   regras de transição definidas acima)
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .revelar,
+    .toph-app .card,
+    .toph-app .card .card-img,
+    .btn-sismico,
+    #voltar-topo,
+    body::before {
+        transition: none;
+    }
+
+    .revelar {
+        opacity: 1;
+        transform: none;
+    }
+
+    .onda-sismica {
+        animation: none;
+        display: none;
+    }
+}
+
+
+/* ========================================
+   MELHORIAS: LINK DE PULAR, MENU ATIVO,
+   LINHA DO TEMPO, DICA NOS CARDS E MODAL
+======================================== */
+
+.pular-conteudo {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    z-index: 3000;
+
+    background: beige;
+    color: darkgreen;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.pular-conteudo:focus {
+    top: 10px;
+}
+
+/* Seção atual destacada no menu (scrollspy) */
+.menu-toph .link-menu.active {
+    background-color: darkseagreen;
+    color: beige;
+}
+
+.linha-tempo {
+    list-style: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 0 0 30px;
+    border-left: 4px solid darkseagreen;
+    text-align: left;
+}
+
+.evento-tempo {
+    position: relative;
+    background-color: darkseagreen;
+    color: beige;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 0 0 25px 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.evento-tempo::before {
+    content: "";
+    position: absolute;
+    left: -52px;
+    top: 20px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: beige;
+    border: 4px solid seagreen;
+}
+
+.evento-tempo h3 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: beige;
+}
+
+.evento-tempo p {
+    font-size: 17px;
+    margin: 0;
+}
+
+.toph-app .card-info::after {
+    content: "Clique para ver mais";
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.modal-toph #modalOrigem {
+    color: beige;
+    opacity: 0.85;
+    margin-top: 15px;
+}
+
+
+/* ========================================
+   LINHA DO TEMPO INTERATIVA, CARACTERÍSTICAS,
+   HABILIDADES E BOTÃO DE SOM
+======================================== */
+
+.evento-tempo {
+    cursor: pointer;
+}
+
+.evento-tempo h3::after {
+    content: " +";
+}
+
+.evento-tempo.aberto h3::after {
+    content: " −";
+}
+
+.detalhe-evento {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+}
+
+.evento-tempo.aberto .detalhe-evento {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 10px;
+}
+
+.caract-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.caract-layout .flex-img {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.caract-layout .ul-flex {
+    flex: 1;
+    max-width: 600px;
+    margin: 0;
+}
+
+.abas-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.aba-habilidade {
+    background: transparent;
+    color: beige;
+    border: 2px solid darkseagreen;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.aba-habilidade:hover,
+.aba-habilidade.ativa {
+    background-color: darkseagreen;
+}
+
+.painel-habilidade {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: darkseagreen;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.painel-habilidade[hidden] {
+    display: none;
+}
+
+.painel-habilidade h3 {
+    color: beige;
+}
+
+.btn-som {
+    background: transparent;
+    color: beige;
+    border: 2px solid beige;
+    border-radius: 10px;
+    padding: 6px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .caract-layout {
+        flex-direction: column;
     }
 }
