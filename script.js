@@ -1,291 +1,218 @@
+const $ = (seletor, base = document) => base.querySelector(seletor);
+const $$ = (seletor, base = document) => [...base.querySelectorAll(seletor)];
 
-const $ = (seletor, elemento = document) => elemento.querySelector(seletor);
-const $$ = (seletor, elemento = document) => [...elemento.querySelectorAll(seletor)];
 
-function limitarPorFrame(funcao) {
-    let aguardando = false;
+/* Aparecer ao rolar */
 
-    return () => {
-        if (aguardando) return;
-        aguardando = true;
-
-        requestAnimationFrame(() => {
-            aguardando = false;
-            funcao();
-        });
-    };
-}
-
-const elementosEntrada = $$("section, .secao-extra, .sentido-sismico, footer");
-
-if ("IntersectionObserver" in window) {
-    const observador = new IntersectionObserver((entradas) => {
-        entradas.forEach((entrada) => {
-            if (entrada.isIntersecting) {
-                entrada.target.classList.add("visivel");
-                observador.unobserve(entrada.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    elementosEntrada.forEach((elemento) => {
-        elemento.classList.add("revelar");
-        observador.observe(elemento);
+const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add("visivel");
+        observador.unobserve(entrada.target);
     });
-} else {
-    elementosEntrada.forEach((elemento) => elemento.classList.add("visivel"));
-}
+}, { threshold: 0.12 });
+
+$$("section, .secao-extra, .sentido-sismico, footer").forEach((elemento) => {
+    elemento.classList.add("revelar");
+    observador.observe(elemento);
+});
+
+
+/* Barra de progresso e botão de voltar ao topo */
 
 const barraProgresso = $("#barra-progresso");
+const botaoTopo = $("#voltar-topo");
 
-function atualizarProgresso() {
-    if (!barraProgresso) return;
-
+function aoRolar() {
     const altura = document.documentElement.scrollHeight - window.innerHeight;
     const progresso = altura > 0 ? (window.scrollY / altura) * 100 : 0;
 
     barraProgresso.style.width = `${progresso}%`;
+    botaoTopo.classList.toggle("visivel", window.scrollY > 350);
 }
 
-window.addEventListener("scroll", limitarPorFrame(atualizarProgresso), { passive: true });
-window.addEventListener("resize", atualizarProgresso);
-atualizarProgresso();
+window.addEventListener("scroll", aoRolar, { passive: true });
+window.addEventListener("resize", aoRolar);
+aoRolar();
 
-const botaoTopo = $("#voltar-topo");
+botaoTopo.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
-if (botaoTopo) {
-    function atualizarBotaoTopo() {
-        botaoTopo.classList.toggle("visivel", window.scrollY > 350);
-    }
 
-    window.addEventListener("scroll", limitarPorFrame(atualizarBotaoTopo), { passive: true });
-    atualizarBotaoTopo();
+/* Menu: fecha ao escolher uma seção no celular */
 
-    botaoTopo.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-}
+const menu = $("#menuToph");
 
-const cards = $$(".toph-app .card");
-const modalElemento = $("#modalCard");
-
-if (modalElemento && window.bootstrap?.Modal) {
-    const modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
-
-    cards.forEach((card) => {
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", "Abrir detalhes");
-
-        function abrirCard() {
-            const titulo = $("h3", card)?.textContent.trim() || "";
-            const descricao = $("p", card)?.textContent.trim() || "";
-            const imagem = $("img", card);
-            const grupo = card.closest(".grupo-aparicoes");
-            const tituloGrupo = $("h2", grupo)?.textContent.trim() || "";
-
-            $("#modalTitulo").textContent = titulo;
-            $("#modalDescricao").textContent = `${tituloGrupo} — ${descricao}`;
-
-            const imagemModal = $("#modalImagem");
-            imagemModal.src = imagem?.src || "";
-            imagemModal.alt = titulo;
-
-            modal.show();
+$$(".menu-toph .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        if (menu.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
         }
-
-        card.addEventListener("click", abrirCard);
-
-        card.addEventListener("keydown", (evento) => {
-            if (evento.key === "Enter" || evento.key === " ") {
-                evento.preventDefault();
-                abrirCard();
-            }
-        });
     });
-}
+});
+
+
+/* Linha do tempo */
 
 const itensTempo = $$(".timeline-item");
 
 itensTempo.forEach((item) => {
     const botao = $(".timeline-cabecalho", item);
-    const conteudo = $(".timeline-conteudo", item);
-
-    if (!botao || !conteudo) return;
-
     botao.setAttribute("aria-expanded", "false");
 
     botao.addEventListener("click", () => {
-        const vaiAbrir = !item.classList.contains("ativo");
+        const abrir = !item.classList.contains("ativo");
 
-        itensTempo.forEach((outroItem) => {
-            outroItem.classList.remove("ativo");
+        itensTempo.forEach((outro) => {
+            const aberto = outro === item && abrir;
+            outro.classList.toggle("ativo", aberto);
+            $(".timeline-cabecalho", outro).setAttribute("aria-expanded", aberto);
+        });
+    });
+});
 
-            const outroBotao = $(".timeline-cabecalho", outroItem);
-            if (outroBotao) outroBotao.setAttribute("aria-expanded", "false");
+$$(".timeline-detalhes img").forEach((imagem) => {
+    const semImagem = () => imagem.parentElement.classList.add("sem-imagem");
+
+    imagem.addEventListener("error", semImagem);
+    if (imagem.complete && imagem.naturalWidth === 0) semImagem();
+});
+
+
+/* Aparições: busca, filtro e modal */
+
+const campoBusca = $("#busca-aparicoes");
+const filtroCategoria = $("#filtro-aparicoes");
+const contagem = $("#contagem-aparicoes");
+const grupos = $$(".grupo-aparicoes");
+
+function filtrarAparicoes() {
+    const termo = campoBusca.value.trim().toLocaleLowerCase("pt-BR");
+    let total = 0;
+
+    grupos.forEach((grupo) => {
+        const categoriaCerta = filtroCategoria.value === "todas"
+            || filtroCategoria.value === grupo.dataset.categoria;
+        let visiveis = 0;
+
+        $$(".card", grupo).forEach((card) => {
+            const texto = card.textContent.toLocaleLowerCase("pt-BR");
+            const mostrar = categoriaCerta && texto.includes(termo);
+
+            card.hidden = !mostrar;
+            if (mostrar) visiveis++;
         });
 
-        if (vaiAbrir) {
-            item.classList.add("ativo");
-            botao.setAttribute("aria-expanded", "true");
+        grupo.hidden = visiveis === 0;
+        total += visiveis;
+    });
+
+    contagem.textContent = `${total} ${total === 1 ? "aparição encontrada" : "aparições encontradas"}`;
+}
+
+campoBusca.addEventListener("input", filtrarAparicoes);
+filtroCategoria.addEventListener("change", filtrarAparicoes);
+filtrarAparicoes();
+
+const modal = new bootstrap.Modal($("#modalCard"));
+
+$$(".toph-app .card").forEach((card) => {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+
+    function abrirModal() {
+        const titulo = $("h3", card).textContent.trim();
+        const descricao = $("p", card).textContent.trim();
+        const serie = $("h2", card.closest(".grupo-aparicoes")).textContent.trim();
+
+        $("#modalTitulo").textContent = titulo;
+        $("#modalDescricao").textContent = `${serie} — ${descricao}`;
+        $("#modalImagem").src = $("img", card).src;
+        $("#modalImagem").alt = titulo;
+
+        modal.show();
+    }
+
+    card.addEventListener("click", abrirModal);
+    card.addEventListener("keydown", (evento) => {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            abrirModal();
         }
     });
 });
 
-const buscaAparicoes = $("#busca-aparicoes");
-const filtroAparicoes = $("#filtro-aparicoes");
-const gruposAparicoes = $$(".grupo-aparicoes");
-const contagemAparicoes = $("#contagem-aparicoes");
 
-function filtrarAparicoes() {
-    if (!gruposAparicoes.length) return;
-
-    const termo = buscaAparicoes?.value.trim().toLocaleLowerCase("pt-BR") || "";
-    const categoria = filtroAparicoes?.value || "todas";
-    let total = 0;
-
-    gruposAparicoes.forEach((grupo) => {
-        const categoriaGrupo = grupo.dataset.categoria || "todas";
-        const correspondeCategoria = categoria === "todas" || categoria === categoriaGrupo;
-        let cardsVisiveis = 0;
-
-        $$(".card", grupo).forEach((card) => {
-            const texto = card.textContent.toLocaleLowerCase("pt-BR");
-            const correspondeTexto = texto.includes(termo);
-            const visivel = correspondeCategoria && correspondeTexto;
-
-            card.hidden = !visivel;
-            if (visivel) cardsVisiveis++;
-        });
-
-        grupo.hidden = cardsVisiveis === 0;
-        total += cardsVisiveis;
-    });
-
-    if (contagemAparicoes) {
-        contagemAparicoes.textContent = `${total} ${total === 1 ? "aparição encontrada" : "aparições encontradas"}`;
-    }
-}
-
-buscaAparicoes?.addEventListener("input", filtrarAparicoes);
-filtroAparicoes?.addEventListener("change", filtrarAparicoes);
-filtrarAparicoes();
+/* Quiz */
 
 const quiz = $("#quiz-toph");
 const resultadoQuiz = $("#resultado-quiz");
+const gabarito = { q1: "b", q2: "c", q3: "a", q4: "a", q5: "b" };
 
-if (quiz && resultadoQuiz) {
-    const respostas = {
-        q1: "b",
-        q2: "c",
-        q3: "a",
-        q4: "a",
-        q5: "b"
-    };
+quiz.addEventListener("submit", (evento) => {
+    evento.preventDefault();
 
-    quiz.addEventListener("submit", (evento) => {
-        evento.preventDefault();
+    let acertos = 0;
+    let respondidas = 0;
 
-        let pontos = 0;
-        let respondidas = 0;
+    for (const [pergunta, certa] of Object.entries(gabarito)) {
+        const marcada = $(`input[name="${pergunta}"]:checked`, quiz);
+        if (!marcada) continue;
 
-        Object.entries(respostas).forEach(([pergunta, resposta]) => {
-            const marcada = $(`input[name="${pergunta}"]:checked`, quiz);
+        respondidas++;
+        if (marcada.value === certa) acertos++;
+    }
 
-            if (marcada) {
-                respondidas++;
-                if (marcada.value === resposta) pontos++;
-            }
-        });
-
-        if (respondidas < 5) {
-            resultadoQuiz.classList.remove("resultado-visivel");
-            resultadoQuiz.textContent = `Faltam ${5 - respondidas} pergunta(s). Responda todas para descobrir sua pontuação!`;
-            return;
-        }
-
-        let mensagem = "";
-
-        if (pontos === 5) {
-            mensagem = "Sensacional! Você tem o Sentido Sísmico da própria Toph!";
-        } else if (pontos >= 3) {
-            mensagem = "Muito bem! Você conhece bastante sobre a maior dobradora de terra!";
-        } else {
-            mensagem = "Continue explorando o site e tente novamente. Toph acredita no seu potencial!";
-        }
-
-        resultadoQuiz.classList.add("resultado-visivel");
-        resultadoQuiz.innerHTML = `
-            <strong>Você acertou ${pontos} de 5 perguntas!</strong>
-            <p>${mensagem}</p>
-            <img src="https://i.pinimg.com/736x/18/9c/b8/189cb889397755ed3ea0be6cdf211020.jpg" alt="Toph Beifong">
-        `;
-    });
-
-    quiz.addEventListener("reset", () => {
-        resultadoQuiz.textContent = "";
+    if (respondidas < 5) {
         resultadoQuiz.classList.remove("resultado-visivel");
-    });
-}
+        resultadoQuiz.textContent = `Faltam ${5 - respondidas} pergunta(s). Responda todas para descobrir sua pontuação!`;
+        return;
+    }
+
+    let mensagem = "Continue explorando o site e tente novamente. Toph acredita no seu potencial!";
+
+    if (acertos === 5) {
+        mensagem = "Sensacional! Você tem o Sentido Sísmico da própria Toph!";
+    } else if (acertos >= 3) {
+        mensagem = "Muito bem! Você conhece bastante sobre a maior dobradora de terra!";
+    }
+
+    resultadoQuiz.classList.add("resultado-visivel");
+    resultadoQuiz.innerHTML = `
+        <strong>Você acertou ${acertos} de 5 perguntas!</strong>
+        <p>${mensagem}</p>
+        <img src="https://i.pinimg.com/736x/18/9c/b8/189cb889397755ed3ea0be6cdf211020.jpg" alt="Toph Beifong">
+    `;
+});
+
+quiz.addEventListener("reset", () => {
+    resultadoQuiz.textContent = "";
+    resultadoQuiz.classList.remove("resultado-visivel");
+});
+
+
+/* Sentido sísmico */
 
 const botaoSismico = $("#ativar-sismico");
 const botaoSom = $("#som-sismico");
+const botaoVibracao = $("#vibracao-sismica");
 const camadaSismica = $("#efeito-sismico");
-
-let modoSismicoAtivo = false;
-let somLigado = true;
-let intervaloOndas = null;
-let temporizadorModo = null;
-let audioContexto = null;
 
 const DURACAO_MODO = 12000;
 const INTERVALO_ONDAS = 1100;
 const DURACAO_ONDA = 2300;
 
-function iniciarAudio() {
-    if (!audioContexto) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return null;
-        audioContexto = new AudioContext();
-    }
+const suportaVibracao = "vibrate" in navigator;
 
-    if (audioContexto.state === "suspended") {
-        audioContexto.resume();
-    }
+let sismicoAtivo = false;
+let somLigado = true;
+let vibracaoLigada = true;
+let intervaloOndas = null;
+let temporizadorModo = null;
+let contextoAudio = null;
 
-    return audioContexto;
-}
-
-function tocarBatida(intensidade = 1) {
-    if (!somLigado) return;
-
-    const contexto = iniciarAudio();
-    if (!contexto) return;
-
-    const agora = contexto.currentTime;
-    const oscilador = contexto.createOscillator();
-    const volume = contexto.createGain();
-
-    oscilador.type = "sine";
-    oscilador.frequency.setValueAtTime(95, agora);
-    oscilador.frequency.exponentialRampToValueAtTime(38, agora + 0.32);
-
-    volume.gain.setValueAtTime(0.0001, agora);
-    volume.gain.exponentialRampToValueAtTime(0.22 * intensidade, agora + 0.025);
-    volume.gain.exponentialRampToValueAtTime(0.0001, agora + 0.48);
-
-    oscilador.connect(volume);
-    volume.connect(contexto.destination);
-
-    oscilador.start(agora);
-    oscilador.stop(agora + 0.5);
-}
-
-botaoSom?.addEventListener("click", () => {
-    somLigado = !somLigado;
-    botaoSom.textContent = somLigado ? "🔊 Som ligado" : "🔇 Som desligado";
-    botaoSom.setAttribute("aria-pressed", String(somLigado));
-});
+const temporizadoresBrilho = new Set();
 
 const seletoresDetectaveis = [
     "header",
@@ -299,105 +226,127 @@ const seletoresDetectaveis = [
     "footer"
 ].join(",");
 
-const temporizadoresBrilho = new Set();
+function pegarAudio() {
+    if (!contextoAudio) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        contextoAudio = new AudioContext();
+    }
 
-function destacarElemento(elemento, atraso) {
-    const temporizador = setTimeout(() => {
-        if (modoSismicoAtivo && elemento.isConnected) {
-            elemento.classList.add("elemento-detectado");
+    if (contextoAudio.state === "suspended") contextoAudio.resume();
+    return contextoAudio;
+}
 
-            const fim = setTimeout(() => {
-                elemento.classList.remove("elemento-detectado");
-                temporizadoresBrilho.delete(fim);
-            }, 750);
+function tocarBatida(forca) {
+    if (!somLigado) return;
 
-            temporizadoresBrilho.add(fim);
-        }
+    const contexto = pegarAudio();
+    const agora = contexto.currentTime;
+    const oscilador = contexto.createOscillator();
+    const volume = contexto.createGain();
+
+    oscilador.type = "sine";
+    oscilador.frequency.setValueAtTime(95, agora);
+    oscilador.frequency.exponentialRampToValueAtTime(38, agora + 0.32);
+
+    volume.gain.setValueAtTime(0.0001, agora);
+    volume.gain.exponentialRampToValueAtTime(0.22 * forca, agora + 0.025);
+    volume.gain.exponentialRampToValueAtTime(0.0001, agora + 0.48);
+
+    oscilador.connect(volume);
+    volume.connect(contexto.destination);
+    oscilador.start(agora);
+    oscilador.stop(agora + 0.5);
+}
+
+// um impacto forte seguido de tremores cada vez mais fracos e mais espaçados
+function vibrar(forca) {
+    if (!suportaVibracao || !vibracaoLigada) return;
+
+    const padrao = [];
+    let pulso = 90 * forca;
+    let pausa = 40;
+
+    while (pulso > 10) {
+        padrao.push(Math.round(pulso), Math.round(pausa));
+        pulso *= 0.6;
+        pausa *= 1.5;
+    }
+
+    padrao.pop();
+    navigator.vibrate(padrao);
+}
+
+function destacar(elemento, atraso) {
+    const inicio = setTimeout(() => {
+        if (!sismicoAtivo) return;
+
+        elemento.classList.add("elemento-detectado");
+        temporizadoresBrilho.add(setTimeout(() => {
+            elemento.classList.remove("elemento-detectado");
+        }, 750));
     }, atraso);
 
-    temporizadoresBrilho.add(temporizador);
+    temporizadoresBrilho.add(inicio);
 }
 
 function criarOnda(x = window.innerWidth / 2, y = window.innerHeight / 2, toque = false) {
-    if (!modoSismicoAtivo || !camadaSismica) return;
-
     const onda = document.createElement("div");
     onda.className = "onda-sismica";
     onda.style.left = `${x}px`;
     onda.style.top = `${y}px`;
     onda.style.animationDuration = `${DURACAO_ONDA}ms`;
 
-    const largura = window.innerWidth;
-    const altura = window.innerHeight;
-
     const distanciaMaxima = Math.max(
         Math.hypot(x, y),
-        Math.hypot(largura - x, y),
-        Math.hypot(x, altura - y),
-        Math.hypot(largura - x, altura - y)
+        Math.hypot(window.innerWidth - x, y),
+        Math.hypot(x, window.innerHeight - y),
+        Math.hypot(window.innerWidth - x, window.innerHeight - y)
     );
 
-    onda.style.setProperty("--escala-final", Math.max(1, distanciaMaxima / 45));
+    onda.style.setProperty("--escala-final", distanciaMaxima / 45);
     camadaSismica.appendChild(onda);
+    onda.addEventListener("animationend", () => onda.remove());
 
-    tocarBatida(toque ? 1.2 : 0.75);
-
-    if (toque && "vibrate" in navigator) {
-        navigator.vibrate?.([35, 25, 45]);
-    }
+    const forca = toque ? 1.2 : 0.75;
+    tocarBatida(forca);
+    vibrar(forca);
 
     $$(seletoresDetectaveis).forEach((elemento) => {
-        const retangulo = elemento.getBoundingClientRect();
+        const area = elemento.getBoundingClientRect();
+        if (!area.width || !area.height) return;
 
-        if (!retangulo.width || !retangulo.height) return;
-
-        const centroX = retangulo.left + retangulo.width / 2;
-        const centroY = retangulo.top + retangulo.height / 2;
-        const distancia = Math.hypot(centroX - x, centroY - y);
-        const atraso = (distancia / Math.max(distanciaMaxima, 1)) * DURACAO_ONDA;
-
-        destacarElemento(elemento, atraso);
+        const distancia = Math.hypot(area.left + area.width / 2 - x, area.top + area.height / 2 - y);
+        destacar(elemento, (distancia / distanciaMaxima) * DURACAO_ONDA);
     });
-
-    onda.addEventListener("animationend", () => onda.remove(), { once: true });
 }
 
 function desativarSismico() {
-    modoSismicoAtivo = false;
+    sismicoAtivo = false;
 
     clearInterval(intervaloOndas);
     clearTimeout(temporizadorModo);
-
-    intervaloOndas = null;
-    temporizadorModo = null;
-
-    temporizadoresBrilho.forEach((id) => clearTimeout(id));
+    temporizadoresBrilho.forEach(clearTimeout);
     temporizadoresBrilho.clear();
 
     document.body.classList.remove("modo-sismico");
     $$(".elemento-detectado").forEach((elemento) => elemento.classList.remove("elemento-detectado"));
+    camadaSismica.replaceChildren();
 
-    camadaSismica?.replaceChildren();
+    botaoSismico.classList.remove("ativo");
+    botaoSismico.textContent = "Ativar Sentido Sísmico";
+    botaoSismico.setAttribute("aria-pressed", "false");
 
-    if (botaoSismico) {
-        botaoSismico.classList.remove("ativo");
-        botaoSismico.textContent = "Ativar Sentido Sísmico";
-        botaoSismico.setAttribute("aria-pressed", "false");
-    }
-
-    if ("vibrate" in navigator) navigator.vibrate?.(0);
+    if (suportaVibracao) navigator.vibrate(0);
 }
 
 function ativarSismico() {
-    if (!botaoSismico || !camadaSismica) return;
-
-    if (modoSismicoAtivo) {
+    if (sismicoAtivo) {
         desativarSismico();
         return;
     }
 
-    iniciarAudio();
-    modoSismicoAtivo = true;
+    sismicoAtivo = true;
+    pegarAudio();
 
     document.body.classList.add("modo-sismico");
     botaoSismico.classList.add("ativo");
@@ -407,30 +356,37 @@ function ativarSismico() {
     criarOnda();
 
     intervaloOndas = setInterval(() => {
-        criarOnda(
-            Math.random() * window.innerWidth,
-            Math.random() * window.innerHeight
-        );
+        criarOnda(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
     }, INTERVALO_ONDAS);
 
     temporizadorModo = setTimeout(desativarSismico, DURACAO_MODO);
 }
 
-botaoSismico?.addEventListener("click", ativarSismico);
+botaoSismico.addEventListener("click", ativarSismico);
+
+botaoSom.addEventListener("click", () => {
+    somLigado = !somLigado;
+    botaoSom.textContent = somLigado ? "🔊 Som ligado" : "🔇 Som desligado";
+    botaoSom.setAttribute("aria-pressed", somLigado);
+});
+
+if (suportaVibracao) {
+    botaoVibracao.hidden = false;
+
+    botaoVibracao.addEventListener("click", () => {
+        vibracaoLigada = !vibracaoLigada;
+        botaoVibracao.textContent = vibracaoLigada ? "📳 Vibração ligada" : "📴 Vibração desligada";
+        botaoVibracao.setAttribute("aria-pressed", vibracaoLigada);
+
+        if (vibracaoLigada) vibrar(1);
+        else navigator.vibrate(0);
+    });
+}
 
 document.addEventListener("click", (evento) => {
-    if (!modoSismicoAtivo || evento.target.closest("#ativar-sismico, #som-sismico")) return;
+    if (!sismicoAtivo || evento.target.closest(".controles-sismicos")) return;
     criarOnda(evento.clientX, evento.clientY, true);
 });
 
-$$(".menu-toph .nav-link").forEach((link) => {
-    link.addEventListener("click", () => {
-        const menu = $("#menuToph");
-        if (menu?.classList.contains("show") && window.bootstrap?.Collapse) {
-            bootstrap.Collapse.getOrCreateInstance(menu).hide();
-        }
-    });
-});
 
-const anoAtual = $("#ano-atual");
-if (anoAtual) anoAtual.textContent = new Date().getFullYear();
+$("#ano-atual").textContent = new Date().getFullYear();

@@ -1,4 +1,3 @@
-
 :root {
     --verde: #315b42;
     --verde-medio: #527b58;
@@ -249,17 +248,27 @@ section p {
 }
 
 .ul-flex li::before {
-    content: "✦";
+    content: "";
     position: absolute;
-    left: 17px;
-    color: #d8e9b9;
-    font-size: 1.2rem;
+    top: 50%;
+    left: 18px;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: #d8e9b9;
+    transform: translateY(-50%) rotate(45deg);
+    transition: .25s ease;
 }
 
 .ul-flex li:hover {
     padding-left: 54px;
     background: rgba(168, 201, 154, .25);
     transform: translateX(5px);
+}
+
+.ul-flex li:hover::before {
+    background: #fff0c2;
+    transform: translateY(-50%) rotate(135deg);
 }
 
 .secao-extra {
@@ -425,6 +434,14 @@ section p {
     height: 125px;
     object-fit: cover;
     border: 3px solid white;
+}
+
+.timeline-detalhes.sem-imagem {
+    grid-template-columns: 1fr;
+}
+
+.timeline-detalhes.sem-imagem img {
+    display: none;
 }
 
 .filtros-aparicoes {
