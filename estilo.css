@@ -1,665 +1,797 @@
 
-/* ========================================
-   CONFIGURAÇÕES GERAIS
-======================================== */
+:root {
+    --verde: #315b42;
+    --verde-medio: #527b58;
+    --verde-claro: #a8c99a;
+    --bege: #f5f0dc;
+    --bege-escuro: #e8dfc4;
+    --texto: #26352a;
+    --sombra: 0 12px 30px rgba(0, 0, 0, .22);
+    --borda: 1px solid rgba(245, 240, 220, .35);
+}
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
 body {
     position: relative;
     isolation: isolate;
-
-    background: transparent;
-    color: beige;
-    text-align: center;
-    font-size: 20px;
     margin: 0;
+    color: var(--bege);
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.65;
+    background: transparent;
 }
 
-/* Imagem de fundo independente (permite aplicar
-   preto e branco só nela no Sentido Sísmico) */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    pointer-events: none;
-
-    background-image: url("https://i.pinimg.com/1200x/35/cd/17/35cd174e60b98652920b990305ddbe1c.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    transition: filter 1s ease;
+    background: url("https://i.pinimg.com/1200x/35/cd/17/35cd174e60b98652920b990305ddbe1c.jpg") center / cover no-repeat;
 }
-
-
-/* ========================================
-   IMAGENS
-======================================== */
 
 img {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2),
-                0 6px 20px rgba(0, 0, 0, 0.19);
-    border-radius: 25px;
+    max-width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .2);
 }
 
+button,
+input,
+select {
+    font: inherit;
+}
 
-/* ========================================
-   CABEÇALHO
-======================================== */
+button,
+select,
+input[type="radio"] {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+.card:focus-visible {
+    outline: 3px solid #8be9ff;
+    outline-offset: 4px;
+}
 
 header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    background-color: darkseagreen;
-    text-align: center;
-    padding: 10px;
-    color: beige;
-}
-
-header img {
-    width: 100px;
-    height: auto;
-    margin-top: 10px;
+    gap: 20px;
+    padding: 18px clamp(15px, 4vw, 55px);
+    color: var(--bege);
+    background: var(--verde-medio);
 }
 
 header h1 {
-    color: beige;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 900;
+    text-shadow: 2px 3px 0 rgba(0, 0, 0, .15);
 }
 
-
-/* ========================================
-   MENU DE NAVEGAÇÃO - BOOTSTRAP 5
-======================================== */
+header img {
+    width: clamp(65px, 11vw, 125px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid var(--bege);
+}
 
 .menu-toph {
     position: sticky;
     top: 0;
     z-index: 100;
-
-    background-color: bisque;
-    margin: 5px;
-    padding: 10px;
-    border-radius: 5px;
+    margin: 7px;
+    padding: 7px 12px;
+    border: 1px solid rgba(49, 91, 66, .15);
+    border-radius: 14px;
+    background: rgba(245, 240, 220, .97);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .14);
+    backdrop-filter: blur(12px);
 }
 
 .menu-toph .navbar-nav {
     align-items: center;
-}
-
-nav ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-
-    gap: 40px;
-    list-style: none;
-    margin: 0;
-    padding: 10px;
-}
-
-nav li {
-    text-align: center;
-    padding: 10px;
-}
-
-.link-menu {
-    display: block;
-    text-decoration: none;
-    color: darkseagreen;
-
-    padding: 15px 20px;
-    border-radius: 8px;
-
-    transition: background-color 0.4s, color 0.4s;
+    gap: 5px;
 }
 
 .menu-toph .link-menu {
-    color: darkseagreen;
-    padding: 15px 20px;
-    border-radius: 8px;
+    display: block;
+    padding: 11px 15px;
+    border-radius: 10px;
+    color: var(--verde);
+    font-size: .95rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s ease;
 }
 
-.link-menu:hover {
-    background-color: darkseagreen;
-    color: beige;
-}
-
-.link-menu:active {
-    background-color: seagreen;
-    color: white;
+.menu-toph .link-menu:hover,
+.menu-toph .link-menu:focus {
+    color: var(--bege);
+    background: var(--verde);
+    transform: translateY(-2px);
 }
 
 .menu-toph .navbar-toggler {
-    border-color: darkseagreen;
+    border: 2px solid var(--verde);
+    border-radius: 10px;
 }
 
 .menu-toph .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.2rem rgba(143, 188, 143, 0.4);
+    box-shadow: 0 0 0 4px rgba(82, 123, 88, .2);
 }
 
-
-/* ========================================
-   TÍTULOS E ESPAÇAMENTO ENTRE BLOCOS
-   (substitui os antigos <br><br> do HTML)
-======================================== */
-
-h2 {
-    color: darkseagreen;
+h2,
+.titulo-secao {
+    color: var(--verde);
+    font-weight: 900;
 }
 
 section {
-    margin-bottom: 70px;
+    width: min(1100px, 92%);
+    margin: 38px auto;
+    padding: clamp(22px, 4vw, 42px);
+    border: var(--borda);
+    border-radius: 20px;
+    background: rgba(35, 65, 44, .9);
+    box-shadow: var(--sombra);
+    text-align: left;
 }
 
-/* Evita que o menu fixo cubra o título ao clicar no link */
+section > h2,
 .titulo-secao {
-    scroll-margin-top: 110px;
-    margin-bottom: 30px;
+    margin-bottom: 22px;
+    text-align: center;
+    color: var(--bege);
+}
+
+section > h2::after,
+.titulo-secao::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 10px;
+    background: var(--verde-claro);
+}
+
+section p {
+    line-height: 1.8;
 }
 
 .centralizar {
-    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
 }
 
-
-/* ========================================
-   SEÇÃO FLEX
-======================================== */
+.centralizar img {
+    width: min(420px, 100%);
+    max-height: 390px;
+    object-fit: cover;
+}
 
 .flex {
     display: flex;
     align-items: center;
-    gap: 10px;
-
+    gap: 25px;
+    padding: 20px;
+    border-radius: 16px;
+    color: var(--bege);
+    background: var(--verde-medio);
     text-align: left;
-    color: beige;
-    background-color: darkseagreen;
-
-    border-radius: 8px;
-    font-size: 25px;
-    padding: 15px;
-    margin: 40px 0;
 }
 
 .flex img {
-    max-width: 250px;
-    height: auto;
+    flex: 0 0 230px;
+    width: 230px;
+    max-height: 260px;
+    object-fit: cover;
 }
 
+.caracteristicas-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+    align-items: center;
+    gap: clamp(20px, 4vw, 45px);
+    margin-top: 25px;
+}
 
-/* ========================================
-   CARACTERÍSTICAS
-======================================== */
-
-.flex-img {
-    display: block;
-    width: 250px;
-    height: 350px;
+.caracteristicas-layout .flex-img {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-height: 420px;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    margin: 40px auto;
+    border: 5px solid var(--bege);
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+.caracteristicas-layout .ul-flex {
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .ul-flex {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     text-align: left;
-    padding: 10px;
-    margin: 40px 0;
-    list-style-position: inside;
-    gap: 20px;
 }
 
+.ul-flex li {
+    position: relative;
+    padding: 13px 16px 13px 48px;
+    border: 1px solid rgba(245, 240, 220, .2);
+    border-radius: 12px;
+    background: rgba(245, 240, 220, .1);
+    transition: .25s ease;
+}
 
-/* ========================================
-   APARIÇÕES
-======================================== */
+.ul-flex li::before {
+    content: "✦";
+    position: absolute;
+    left: 17px;
+    color: #d8e9b9;
+    font-size: 1.2rem;
+}
+
+.ul-flex li:hover {
+    padding-left: 54px;
+    background: rgba(168, 201, 154, .25);
+    transform: translateX(5px);
+}
+
+.secao-extra {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: clamp(22px, 4vw, 42px);
+    border: var(--borda);
+    border-radius: 22px;
+    color: var(--bege);
+    background: rgba(35, 65, 44, .94);
+    box-shadow: var(--sombra);
+    text-align: left;
+    scroll-margin-top: 100px;
+}
+
+.etiqueta-secao {
+    display: block;
+    color: #c9e3b8;
+    text-align: center;
+    font-size: .75rem;
+    font-weight: 900;
+    letter-spacing: .18em;
+}
+
+.texto-intro {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.secao-extra .titulo-secao {
+    margin: 10px 0 20px;
+    text-align: center;
+}
+
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 35px auto 10px;
+    padding-left: 38px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 12px;
+    width: 5px;
+    border-radius: 10px;
+    background: linear-gradient(var(--verde-claro), #e8d6a4, var(--verde-claro));
+    box-shadow: 0 0 14px rgba(168, 201, 154, .4);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-ponto {
+    position: absolute;
+    top: 25px;
+    left: -34px;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    border: 5px solid var(--verde-claro);
+    border-radius: 50%;
+    background: var(--bege);
+    box-shadow: 0 0 0 5px rgba(168, 201, 154, .15);
+    transition: .3s ease;
+}
+
+.timeline-item.ativo .timeline-ponto,
+.timeline-item:hover .timeline-ponto {
+    background: #8be9ff;
+    border-color: #8be9ff;
+    box-shadow: 0 0 18px #8be9ff;
+    transform: scale(1.2);
+}
+
+.timeline-card {
+    overflow: hidden;
+    border: 2px solid rgba(245, 240, 220, .35);
+    border-radius: 18px;
+    color: var(--texto);
+    background: var(--bege);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, .2);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 25px rgba(0, 0, 0, .3);
+}
+
+.timeline-card .timeline-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 18px 20px;
+    border: 0;
+    color: var(--verde);
+    background: transparent;
+    text-align: left;
+    font-weight: 900;
+}
+
+.timeline-card .timeline-cabecalho small {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--verde-medio);
+    font-size: .72rem;
+    letter-spacing: .13em;
+}
+
+.timeline-card .timeline-cabecalho strong {
+    display: block;
+    font-size: 1.12rem;
+}
+
+.timeline-card .seta-tempo {
+    flex: 0 0 auto;
+    font-size: 1.5rem;
+    transition: transform .3s ease;
+}
+
+.timeline-item.ativo .seta-tempo {
+    transform: rotate(180deg);
+}
+
+.timeline-conteudo {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+}
+
+.timeline-item.ativo .timeline-conteudo {
+    grid-template-rows: 1fr;
+}
+
+.timeline-conteudo-interno {
+    overflow: hidden;
+}
+
+.timeline-detalhes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: center;
+    gap: 18px;
+    padding: 0 20px 20px;
+}
+
+.timeline-detalhes p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.timeline-detalhes img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.filtros-aparicoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    max-width: 850px;
+    margin: 20px auto 28px;
+}
+
+.filtros-aparicoes input,
+.filtros-aparicoes select,
+.campo-estilizado {
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 2px solid var(--verde-claro);
+    border-radius: 12px;
+    color: var(--texto);
+    background: var(--bege);
+}
+
+.filtros-aparicoes input {
+    flex: 1 1 250px;
+}
+
+.filtros-aparicoes select {
+    flex: 0 1 230px;
+}
+
+#contagem-aparicoes {
+    flex-basis: 100%;
+    margin: 0;
+    color: #d9e9ca;
+    text-align: center;
+    font-size: .9rem;
+}
+
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
 
 .toph-app {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.secao {
-    background-color: rgba(255, 255, 255, 0.02);
-    padding: 20px;
-    border-radius: 8px;
+.seção {
+    padding: 18px;
+    border: 1px solid rgba(245, 240, 220, .2);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .06);
 }
 
-.secao h2 {
-    font-size: 1.4rem;
-    padding-bottom: 12px;
-    margin-top: 0;
+.seção h2 {
+    margin: 0 0 18px;
+    color: var(--bege);
+    font-size: 1.25rem;
 }
-
-
-/* ========================================
-   CARDS
-======================================== */
 
 .card {
     display: flex;
     flex-direction: column;
-
-    background-color: darkseagreen;
-    color: beige;
-
-    border: 2px solid rgba(245, 245, 220, 0.3);
-    border-radius: 12px;
-
     overflow: hidden;
-    margin: 20px 0;
+    margin: 18px 0;
+    border: 2px solid rgba(245, 240, 220, .35);
+    border-radius: 16px;
+    color: var(--bege);
+    background: var(--verde-medio);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, .25);
+}
 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+.toph-app .card {
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.toph-app .card:hover {
+    border-color: var(--bege);
+    box-shadow: 0 14px 25px rgba(0, 0, 0, .35);
+    transform: translateY(-6px);
 }
 
 .card-img {
     width: 100%;
-    height: 180px;
-
-    object-fit: cover;
-    object-position: center;
-
-    background-color: #333;
+    height: 190px;
     border-radius: 0;
+    object-fit: cover;
     box-shadow: none;
 }
 
 .card-info {
-    background-color: darkseagreen;
-    color: beige;
-
-    padding: 20px;
+    flex: 1;
+    padding: 18px;
+    color: var(--bege);
     text-align: center;
 }
 
 .card h3 {
-    color: beige;
-    font-size: 22px;
-    margin-bottom: 12px;
+    color: var(--bege);
+    font-size: 1.15rem;
 }
 
 .card p {
-    color: beige;
-    font-size: 17px;
-    margin-bottom: 0;
+    margin: 0;
+    font-size: .95rem;
 }
 
+.lista-curiosidades {
+    display: grid;
+    gap: 13px;
+}
 
-/* ========================================
-   SEÇÃO DE IMPORTÂNCIA
-======================================== */
-
-.giff-container {
-    display: flex;
-    flex-direction: column;
-
-    width: 750px;
-    max-width: 90%;
-    height: auto;
-
-    background-color: darkseagreen;
-    border-radius: 15px;
+.lista-curiosidades details {
     overflow: hidden;
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-    margin: 20px auto;
+    border: 1px solid rgba(245, 240, 220, .3);
+    border-radius: 13px;
+    background: rgba(245, 240, 220, .1);
 }
 
-.giff-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 0;
-}
-
-.conteudo-giff {
-    width: 100%;
-    padding: 20px;
-
-    color: beige;
-    text-align: center;
-
-    white-space: normal;
-    overflow-wrap: break-word;
-}
-
-
-/* ========================================
-   RODAPÉ
-======================================== */
-
-footer {
-    background-color: black;
-    color: beige;
-
-    font-size: 15px;
-    text-align: center;
-    padding: 10px;
-    margin-top: 60px;
-}
-
-footer img {
-    width: 100px;
-    height: auto;
-    margin-top: 10px;
-}
-
-
-/* ========================================
-   BARRA DE PROGRESSO
-======================================== */
-
-#barra-progresso {
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    width: 0%;
-    height: 5px;
-
-    background: linear-gradient(
-        90deg,
-        seagreen,
-        darkseagreen,
-        beige
-    );
-
-    z-index: 2000;
-    transition: width 0.1s linear;
-}
-
-
-/* ========================================
-   ANIMAÇÕES DE ENTRADA
-======================================== */
-
-.revelar {
-    opacity: 0;
-    transform: translateY(35px);
-
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.revelar.visivel {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* ========================================
-   CARDS INTERATIVOS
-======================================== */
-
-.toph-app .card {
+.lista-curiosidades summary {
+    padding: 16px 20px;
+    color: var(--bege);
     cursor: pointer;
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+    font-weight: 800;
 }
 
-.toph-app .card:hover {
-    transform: translateY(-10px) scale(1.02);
-
-    box-shadow:
-        0 12px 25px rgba(0, 0, 0, 0.45);
-
-    border-color: beige;
+.lista-curiosidades details[open] summary {
+    color: #d5e9c8;
+    background: rgba(168, 201, 154, .16);
 }
 
-.toph-app .card .card-img {
-    transition: height 0.4s ease;
+.lista-curiosidades details p {
+    margin: 0;
+    padding: 0 20px 18px;
 }
 
-.toph-app .card:hover .card-img {
-    height: 200px;
+.quiz-toph {
+    display: grid;
+    gap: 18px;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-
-/* ========================================
-   MODAL DOS CARDS
-======================================== */
-
-.modal-toph {
-    background-color: darkseagreen;
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 15px;
+.quiz-banner {
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 10px;
+    padding: 18px;
+    border: 1px solid rgba(245, 240, 220, .3);
+    border-radius: 18px;
+    background: rgba(168, 201, 154, .13);
 }
 
-.modal-toph .modal-title {
-    color: beige;
-    font-weight: bold;
-}
-
-.modal-toph .modal-body {
-    text-align: center;
-}
-
-.modal-toph .modal-body p {
-    margin-top: 20px;
-}
-
-.modal-toph .btn-close {
-    filter: none;
-}
-
-.modal-img {
+.quiz-banner img {
     width: 100%;
-    max-height: 350px;
-
+    height: 125px;
     object-fit: cover;
-
-    border-radius: 10px;
-    box-shadow: none;
+    border: 3px solid var(--bege);
 }
 
-.modal-toph .btn-secondary {
-    background-color: beige;
-    color: darkgreen;
-    border: none;
+.quiz-toph fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 2px solid rgba(245, 240, 220, .25);
+    border-radius: 16px;
+    background: rgba(245, 240, 220, .08);
 }
 
+.quiz-toph legend {
+    float: none;
+    width: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    color: #d8e9c9;
+    font-size: 1.05rem;
+    font-weight: 900;
+}
 
-/* ========================================
-   SENTIDO SÍSMICO - CAIXA E BOTÃO
-======================================== */
+.quiz-toph label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(245, 240, 220, .25);
+    border-radius: 11px;
+    color: var(--bege);
+    background: rgba(0, 0, 0, .1);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.quiz-toph label:hover {
+    border-color: var(--verde-claro);
+    background: rgba(168, 201, 154, .2);
+    transform: translateX(4px);
+}
+
+.quiz-toph input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--verde-claro);
+}
+
+.quiz-toph label:has(input:checked) {
+    border-color: var(--verde-claro);
+    background: rgba(168, 201, 154, .25);
+}
+
+.acoes-quiz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.acoes-quiz button,
+.botao-personalizado {
+    min-height: 50px;
+    padding: 12px 24px;
+    border: 2px solid var(--bege);
+    border-radius: 13px;
+    color: var(--bege);
+    background: var(--verde-medio);
+    font-weight: 900;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .2);
+    transition: .25s ease;
+}
+
+.acoes-quiz button:hover,
+.botao-personalizado:hover {
+    color: var(--verde);
+    background: var(--bege);
+    transform: translateY(-3px);
+}
+
+.acoes-quiz .botao-reset {
+    color: var(--bege);
+    background: transparent;
+}
+
+#resultado-quiz {
+    min-height: 25px;
+    margin: 8px 0 0;
+    padding: 0;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 900;
+}
+
+#resultado-quiz.resultado-visivel {
+    padding: 20px;
+    border: 2px solid var(--verde-claro);
+    color: var(--verde);
+    background: var(--bege);
+}
+
+#resultado-quiz img {
+    display: block;
+    width: min(220px, 80%);
+    height: 135px;
+    margin: 12px auto 0;
+    object-fit: cover;
+}
 
 .sentido-sismico {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    width: 90%;
-    max-width: 650px;
+    gap: 14px;
+    width: min(650px, 92%);
     margin: 35px auto;
-    padding: 30px 20px;
-
-    background: rgba(143, 188, 143, 0.90);
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 15px;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-
-    transition: 0.3s ease;
+    padding: 28px 22px;
+    border: 2px solid var(--bege);
+    border-radius: 20px;
+    color: var(--bege);
+    background: rgba(82, 123, 88, .95);
+    box-shadow: var(--sombra);
 }
 
 .sentido-sismico h2 {
-    color: beige;
     margin: 0;
-    font-size: 28px;
+    color: var(--bege);
+    font-size: 1.8rem;
 }
 
 .sentido-sismico p {
-    color: beige;
-    font-size: 17px;
     margin: 0;
+    font-size: 1rem;
 }
 
-.btn-sismico {
-    padding: 13px 28px;
+.controles-sismicos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
 
-    background: seagreen;
-    color: beige;
-
-    border: 2px solid beige;
-    border-radius: 10px;
-
-    font-size: 16px;
-    font-weight: bold;
-
+.btn-sismico,
+#som-sismico {
+    min-height: 50px;
+    padding: 12px 22px;
+    border: 2px solid var(--bege);
+    border-radius: 13px;
+    color: var(--bege);
+    background: var(--verde);
+    font-size: .95rem;
+    font-weight: 900;
     cursor: pointer;
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-
-    transition: all 0.3s ease;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .2);
+    transition: .25s ease;
 }
 
-.btn-sismico:hover {
-    background: darkseagreen;
-    color: white;
-
+.btn-sismico:hover,
+#som-sismico:hover {
+    color: var(--verde);
+    background: var(--bege);
     transform: translateY(-3px);
-
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
-}
-
-.btn-sismico:active {
-    transform: scale(0.96);
 }
 
 .btn-sismico.ativo {
-    background: #00bcd4;
-    color: #073642;
+    color: #12313b;
     border-color: #8be9ff;
-
-    box-shadow:
-        0 0 15px #00dfff,
-        0 0 30px rgba(0, 223, 255, 0.5);
+    background: #8be9ff;
+    box-shadow: 0 0 20px #8be9ff;
+    animation: pulso-botao 1.1s infinite;
 }
 
-
-/* ========================================
-   SENTIDO SÍSMICO - MODO ESCURO
-   A página escurece quase por completo e só
-   aparece o que as ondas alcançam. O filtro é
-   aplicado em cada elemento (e não no body ou
-   nos filhos diretos dele) porque um filtro no
-   pai não pode ser desfeito pelos filhos.
-======================================== */
-
-/* Fundo quase preto, com uma silhueta bem fraca */
-body.modo-sismico::before {
-    filter: grayscale(100%) brightness(0.15);
+@keyframes pulso-botao {
+    50% { box-shadow: 0 0 28px rgba(0, 223, 255, .9); }
 }
-
-/* Elementos escondidos no escuro */
-body.modo-sismico header,
-body.modo-sismico .menu-toph,
-body.modo-sismico .titulo-secao,
-body.modo-sismico section > p,
-body.modo-sismico section > .centralizar,
-body.modo-sismico .caract-layout > .flex-img,
-body.modo-sismico .caract-layout > .ul-flex,
-body.modo-sismico .aba-habilidade,
-body.modo-sismico .painel-habilidade,
-body.modo-sismico section > .flex,
-body.modo-sismico section > .flex-img,
-body.modo-sismico section > .ul-flex,
-body.modo-sismico .secao > h2,
-body.modo-sismico .card,
-body.modo-sismico .evento-tempo,
-body.modo-sismico .giff-container,
-body.modo-sismico #voltar-topo,
-body.modo-sismico #barra-progresso,
-body.modo-sismico footer {
-    filter: grayscale(100%) brightness(0.1);
-
-    /* o contorno transparente permite desvanecer o brilho ao sair */
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-
-    /* sair do brilho devagar: o "eco" da vibração */
-    transition:
-        filter 0.9s ease,
-        box-shadow 0.9s ease,
-        outline-color 0.9s ease;
-}
-
-/* A caixa do botão fica um pouco visível para dar para desativar */
-body.modo-sismico .sentido-sismico {
-    filter: brightness(0.55);
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-
-    transition:
-        filter 0.9s ease,
-        box-shadow 0.9s ease,
-        outline-color 0.9s ease;
-}
-
-/* Textos e imagens também desvanecem suavemente */
-body.modo-sismico :is(h1, h2, h3, p, a, li, span) {
-    transition: color 0.9s ease, text-shadow 0.9s ease;
-}
-
-body.modo-sismico img {
-    transition: filter 0.9s ease;
-}
-
-
-/* ========================================
-   SENTIDO SÍSMICO - ONDAS
-======================================== */
 
 #efeito-sismico {
     position: fixed;
     inset: 0;
-
+    z-index: 1040;
     overflow: hidden;
     pointer-events: none;
-
-    z-index: 1040;
-    filter: none !important;
 }
 
 .onda-sismica {
     position: absolute;
-
-    width: 100px;
-    height: 100px;
-
+    width: 90px;
+    height: 90px;
     border: 4px solid #8be9ff;
     border-radius: 50%;
-
+    box-shadow: 0 0 15px #00dfff, 0 0 30px #00dfff, inset 0 0 15px #00dfff;
     transform: translate(-50%, -50%) scale(0);
-
-    box-shadow:
-        0 0 15px #00dfff,
-        0 0 30px #00dfff,
-        inset 0 0 15px #00dfff;
-
-    animation: onda-sismica 2.6s ease-out forwards;
+    animation: onda-sismica 2.3s ease-out forwards;
     will-change: transform, opacity;
 }
 
@@ -668,93 +800,97 @@ body.modo-sismico img {
         transform: translate(-50%, -50%) scale(0);
         opacity: 1;
     }
-
     100% {
         transform: translate(-50%, -50%) scale(var(--escala-final, 20));
         opacity: 0;
     }
 }
 
+body.modo-sismico::before {
+    filter: grayscale(1);
+}
 
-/* ========================================
-   SENTIDO SÍSMICO - ELEMENTOS DETECTADOS
-======================================== */
+body.modo-sismico header,
+body.modo-sismico .menu-toph,
+body.modo-sismico section,
+body.modo-sismico .sentido-sismico,
+body.modo-sismico footer {
+    filter: grayscale(1);
+    transition: filter .3s ease;
+}
 
 .elemento-detectado {
-    filter: none !important;
-
+    position: relative;
+    z-index: 1;
     outline: 2px solid #8be9ff !important;
-    outline-offset: 2px;
-
-    box-shadow:
-        0 0 12px #00dfff,
-        0 0 25px rgba(0, 223, 255, 0.8) !important;
-
-    transition: all 0.3s ease;
+    outline-offset: 3px;
+    box-shadow: 0 0 14px #00dfff, 0 0 28px rgba(0, 223, 255, .7) !important;
+    filter: none !important;
 }
 
-/* Aparece rápido ao ser tocado pela onda (a saída é lenta, definida no modo escuro) */
-html body.modo-sismico .elemento-detectado,
-html body.modo-sismico .elemento-detectado :is(h1, h2, h3, p, a, li, span, img) {
-    transition-duration: 0.25s;
-}
-
-/* Textos ficam ciano quando detectados */
 .elemento-detectado h1,
 .elemento-detectado h2,
 .elemento-detectado h3,
 .elemento-detectado p,
-.elemento-detectado a,
 .elemento-detectado li,
-.elemento-detectado span {
+.elemento-detectado a {
     color: #8be9ff !important;
     text-shadow: 0 0 8px #00dfff;
 }
 
-/* Imagens recebem uma tonalidade azul */
 .elemento-detectado img {
-    filter: grayscale(100%) sepia(100%) saturate(500%)
-            hue-rotate(145deg) brightness(1.1);
+    filter: grayscale(1) sepia(1) saturate(5) hue-rotate(145deg) brightness(1.1);
 }
 
+.giff-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    overflow: hidden;
+    width: min(850px, 100%);
+    margin: 25px auto;
+    border-radius: 18px;
+    color: var(--bege);
+    background: var(--verde-medio);
+    box-shadow: var(--sombra);
+}
 
-/* ========================================
-   VOLTAR AO TOPO
-======================================== */
+.giff-container img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.conteudo-giff {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    text-align: left;
+}
 
 #voltar-topo {
     position: fixed;
-
-    bottom: 25px;
-    right: 25px;
-
-    width: 50px;
-    height: 50px;
-
+    right: 24px;
+    bottom: 24px;
+    z-index: 1050;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: darkseagreen;
-    color: beige;
-
-    border: 2px solid beige;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--bege);
     border-radius: 50%;
-
-    font-size: 25px;
-    font-weight: bold;
-
-    cursor: pointer;
-
+    color: var(--bege);
+    background: var(--verde-medio);
+    font-size: 1.7rem;
+    font-weight: 900;
     opacity: 0;
     visibility: hidden;
     transform: translateY(15px);
-
-    z-index: 1050;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-
-    transition: all 0.3s ease;
+    box-shadow: var(--sombra);
+    transition: .25s ease;
 }
 
 #voltar-topo.visivel {
@@ -764,21 +900,87 @@ html body.modo-sismico .elemento-detectado :is(h1, h2, h3, p, a, li, span, img) 
 }
 
 #voltar-topo:hover {
-    background: seagreen;
-    color: white;
-    transform: translateY(-5px);
+    color: var(--verde);
+    background: var(--bege);
+    transform: translateY(-4px);
 }
 
+.modal-toph {
+    overflow: hidden;
+    border: 2px solid var(--bege);
+    border-radius: 18px;
+    color: var(--bege);
+    background: var(--verde-medio);
+}
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
+.modal-toph .modal-title {
+    color: var(--bege);
+    font-weight: 900;
+}
+
+.modal-toph .modal-body {
+    text-align: center;
+}
+
+.modal-img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.modal-toph .btn-secondary {
+    min-height: 44px;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--verde);
+    background: var(--bege);
+    font-weight: 800;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 25px 15px;
+    color: var(--bege);
+    background: #17231b;
+    font-size: .9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer img {
+    width: 100px;
+    margin-top: 12px;
+}
+
+.revelar {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#barra-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    width: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--verde), var(--verde-claro), #fff0c2);
+    box-shadow: 0 0 10px rgba(168, 220, 168, .65);
+}
 
 @media (max-width: 991px) {
-
     .menu-toph .navbar-nav {
         flex-direction: column;
-        gap: 5px;
+        gap: 2px;
     }
 
     .menu-toph .link-menu {
@@ -787,284 +989,113 @@ html body.modo-sismico .elemento-detectado :is(h1, h2, h3, p, a, li, span, img) 
 }
 
 @media (max-width: 700px) {
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        gap: 8px;
+        padding: 12px;
+    }
 
     header img {
-        width: 65px;
+        width: 58px;
     }
 
     header h1 {
-        font-size: 25px;
+        font-size: 1.55rem;
     }
 
-    nav ul {
-        gap: 5px;
-        flex-wrap: wrap;
+    section,
+    .secao-extra {
+        width: 94%;
+        margin: 22px auto;
+        padding: 20px 16px;
     }
 
-    nav li {
-        padding: 5px;
+    .caracteristicas-layout {
+        grid-template-columns: 1fr;
     }
 
-    .link-menu {
-        padding: 10px;
-        font-size: 16px;
+    .caracteristicas-layout .flex-img,
+    .caracteristicas-layout .ul-flex {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .caracteristicas-layout .flex-img {
+        width: min(280px, 100%);
+        max-height: 320px;
+        margin: 0 auto;
     }
 
     .flex {
         flex-direction: column;
-        font-size: 20px;
+        text-align: center;
     }
 
-    .toph-app {
+    .flex img {
+        flex-basis: auto;
+        width: min(250px, 100%);
+    }
+
+    .timeline {
+        padding-left: 30px;
+    }
+
+    .timeline-ponto {
+        left: -26px;
+    }
+
+    .timeline-detalhes {
         grid-template-columns: 1fr;
     }
 
+    .timeline-detalhes img {
+        height: 170px;
+    }
+
+    .quiz-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .quiz-banner img {
+        width: min(230px, 100%);
+        margin: 0 auto;
+    }
+
     .giff-container {
-        width: 90%;
-    }
-}
-
-@media (max-width: 600px) {
-
-    .sentido-sismico {
-        padding: 22px 15px;
+        grid-template-columns: 1fr;
     }
 
-    .sentido-sismico h2 {
-        font-size: 23px;
+    .giff-container img {
+        max-height: 240px;
     }
 
-    .btn-sismico {
-        width: 100%;
-        max-width: 280px;
+    .acoes-quiz button {
+        flex: 1 1 130px;
     }
 
     #voltar-topo {
-        width: 45px;
-        height: 45px;
-        right: 15px;
-        bottom: 15px;
+        right: 14px;
+        bottom: 14px;
+        width: 46px;
+        height: 46px;
     }
 }
 
-
-/* ========================================
-   ACESSIBILIDADE: MOVIMENTO REDUZIDO
-   (fica no fim do arquivo para vencer as
-   regras de transição definidas acima)
-======================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
-    .revelar,
-    .toph-app .card,
-    .toph-app .card .card-img,
-    .btn-sismico,
-    #voltar-topo,
-    body::before {
-        transition: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 
     .revelar {
         opacity: 1;
         transform: none;
-    }
-
-    .onda-sismica {
-        animation: none;
-        display: none;
-    }
-}
-
-
-/* ========================================
-   MELHORIAS: LINK DE PULAR, MENU ATIVO,
-   LINHA DO TEMPO, DICA NOS CARDS E MODAL
-======================================== */
-
-.pular-conteudo {
-    position: absolute;
-    left: 10px;
-    top: -60px;
-    z-index: 3000;
-
-    background: beige;
-    color: darkgreen;
-    padding: 10px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 16px;
-}
-
-.pular-conteudo:focus {
-    top: 10px;
-}
-
-/* Seção atual destacada no menu (scrollspy) */
-.menu-toph .link-menu.active {
-    background-color: darkseagreen;
-    color: beige;
-}
-
-.linha-tempo {
-    list-style: none;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 0 0 0 30px;
-    border-left: 4px solid darkseagreen;
-    text-align: left;
-}
-
-.evento-tempo {
-    position: relative;
-    background-color: darkseagreen;
-    color: beige;
-    border-radius: 12px;
-    padding: 15px 20px;
-    margin: 0 0 25px 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-.evento-tempo::before {
-    content: "";
-    position: absolute;
-    left: -52px;
-    top: 20px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: beige;
-    border: 4px solid seagreen;
-}
-
-.evento-tempo h3 {
-    font-size: 20px;
-    margin: 0 0 6px;
-    color: beige;
-}
-
-.evento-tempo p {
-    font-size: 17px;
-    margin: 0;
-}
-
-.toph-app .card-info::after {
-    content: "Clique para ver mais";
-    display: block;
-    margin-top: 12px;
-    font-size: 14px;
-    opacity: 0.8;
-}
-
-.modal-toph #modalOrigem {
-    color: beige;
-    opacity: 0.85;
-    margin-top: 15px;
-}
-
-
-/* ========================================
-   LINHA DO TEMPO INTERATIVA, CARACTERÍSTICAS,
-   HABILIDADES E BOTÃO DE SOM
-======================================== */
-
-.evento-tempo {
-    cursor: pointer;
-}
-
-.evento-tempo h3::after {
-    content: " +";
-}
-
-.evento-tempo.aberto h3::after {
-    content: " −";
-}
-
-.detalhe-evento {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
-}
-
-.evento-tempo.aberto .detalhe-evento {
-    max-height: 200px;
-    opacity: 1;
-    margin-top: 10px;
-}
-
-.caract-layout {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-    margin: 40px 0;
-}
-
-.caract-layout .flex-img {
-    flex-shrink: 0;
-    margin: 0;
-}
-
-.caract-layout .ul-flex {
-    flex: 1;
-    max-width: 600px;
-    margin: 0;
-}
-
-.abas-habilidades {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.aba-habilidade {
-    background: transparent;
-    color: beige;
-    border: 2px solid darkseagreen;
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 17px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.aba-habilidade:hover,
-.aba-habilidade.ativa {
-    background-color: darkseagreen;
-}
-
-.painel-habilidade {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 25px;
-    background-color: darkseagreen;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-.painel-habilidade[hidden] {
-    display: none;
-}
-
-.painel-habilidade h3 {
-    color: beige;
-}
-
-.btn-som {
-    background: transparent;
-    color: beige;
-    border: 2px solid beige;
-    border-radius: 10px;
-    padding: 6px 16px;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-@media (max-width: 700px) {
-    .caract-layout {
-        flex-direction: column;
     }
 }

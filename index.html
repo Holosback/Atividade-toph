@@ -1,493 +1,504 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tudo sobre Toph Beifong, a maior dobradora de terra de Avatar: origem, características, aparições e importância.">
+    <meta name="description" content="Um site dedicado à Toph Beifong, sua história e habilidades.">
+    <meta name="theme-color" content="#315b42">
+
     <title>Toph Beifong</title>
-    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVxxwpX72A67acO9RIeYG_lf07Vllc7kQ9_Lj56cLO_Q&s=10">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Toph Beifong">
-    <meta property="og:description" content="Tudo sobre Toph Beifong, a maior dobradora de terra de Avatar.">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="estilo.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="script.js" defer></script>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#menuToph" data-bs-root-margin="-20% 0px -65% 0px" tabindex="0">
+<body>
 
-    <a class="pular-conteudo" href="#Origem">Pular para o conteúdo</a>
-
-    <!-- BARRA DE PROGRESSO -->
     <div id="barra-progresso"></div>
 
-    <!-- CABEÇALHO -->
     <header>
-        <img class="header-img" src="https://i.pinimg.com/1200x/0c/a2/3a/0ca23a2914efdcf4b1e48e4f2f5c688a.jpg" alt="Toph Beifong">
-
+        <img src="https://i.pinimg.com/1200x/0c/a2/3a/0ca23a2914efdcf4b1e48e4f2f5c688a.jpg" alt="Toph Beifong">
         <h1>Toph Beifong</h1>
-
-        <img class="header-img" src="https://i.pinimg.com/736x/7f/3b/e3/7f3be31ceabd02e723e90398c3f2bea8.jpg" alt="Toph Beifong">
+        <img src="https://i.pinimg.com/736x/7f/3b/e3/7f3be31ceabd02e723e90398c3f2bea8.jpg" alt="Toph Beifong">
     </header>
 
-    <!-- MENU DE NAVEGAÇÃO -->
     <nav class="navbar navbar-expand-lg menu-toph sticky-top">
         <div class="container-fluid">
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuToph"
-                aria-controls="menuToph"
-                aria-expanded="false"
-                aria-label="Abrir menu">
-
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuToph" aria-controls="menuToph" aria-expanded="false" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
             <div class="collapse navbar-collapse justify-content-center" id="menuToph">
-
-                <ul class="navbar-nav gap-lg-4">
-
-                    <li class="nav-item">
-                        <a href="#Origem" class="nav-link link-menu">Origem</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#LinhaDoTempo" class="nav-link link-menu">Linha do Tempo</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#Caracteristicas" class="nav-link link-menu">Características</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#Habilidades" class="nav-link link-menu">Habilidades</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#Aparicoes" class="nav-link link-menu">Aparições</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#Importancia" class="nav-link link-menu">Importância</a>
-                    </li>
-
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a href="#Origem" class="nav-link link-menu">Origem</a></li>
+                    <li class="nav-item"><a href="#Caracteristicas" class="nav-link link-menu">Características</a></li>
+                    <li class="nav-item"><a href="#linha-do-tempo" class="nav-link link-menu">Trajetória</a></li>
+                    <li class="nav-item"><a href="#Aparicoes" class="nav-link link-menu">Aparições</a></li>
+                    <li class="nav-item"><a href="#curiosidades" class="nav-link link-menu">Curiosidades</a></li>
+                    <li class="nav-item"><a href="#quiz" class="nav-link link-menu">Quiz</a></li>
+                    <li class="nav-item"><a href="#Importancia" class="nav-link link-menu">Importância</a></li>
                 </ul>
-
             </div>
         </div>
     </nav>
 
-    <!-- SENTIDO SÍSMICO -->
-    <div class="sentido-sismico">
+    <div class="sentido-sismico revelar">
         <h2>Sentido Sísmico</h2>
+        <p>Perceba o mundo através das vibrações da terra, assim como Toph Beifong!</p>
 
-        <p>
-            Perceba o mundo através das vibrações da terra,
-            assim como Toph Beifong!
-        </p>
+        <div class="controles-sismicos">
+            <button id="ativar-sismico" class="btn-sismico" type="button" aria-pressed="false">
+                Ativar Sentido Sísmico
+            </button>
 
-        <button id="ativar-sismico" class="btn-sismico" aria-pressed="false">
-            Ativar Sentido Sísmico
-        </button>
+            <button id="som-sismico" type="button" aria-pressed="true">
+                🔊 Som ligado
+            </button>
+        </div>
 
-        <button id="som-sismico" class="btn-som" aria-pressed="true">
-            🔊 Som ligado
-        </button>
+        <small>Ative o sentido sísmico e toque na tela para sentir novas ondas!</small>
     </div>
 
     <div id="efeito-sismico" aria-hidden="true"></div>
 
-
-    <!-- SEÇÃO: ORIGEM -->
-    <section>
-
+    <section class="revelar">
         <h2 id="Origem" class="titulo-secao">Origem</h2>
 
         <p>
             Embora seja apresentada de primeira mão como uma garotinha cega e indefesa,
-            com o decorrer da animação vemos que, na verdade, Toph se tornou a melhor
-            e uma das mais fortes dobradoras da saga.
+            com o decorrer da animação vemos que, na verdade, Toph se tornou uma das
+            mais fortes dobradoras da saga.
 
-            Porém, é assustador pensar que essa personagem tão icônica quase virou
+            Porém, é interessante pensar que essa personagem tão icônica quase virou
             algo completamente diferente.
         </p>
 
         <div class="centralizar">
-            <img src="https://static.wikia.nocookie.net/avatar/images/b/b4/Actor_Toph.png/revision/latest?cb=20130722113006" alt="Arte conceitual da origem de Toph" loading="lazy">
+            <img src="https://static.wikia.nocookie.net/avatar/images/b/b4/Actor_Toph.png/revision/latest?cb=20130722113006" alt="Ilustração de Toph Beifong">
         </div>
 
         <p>
             Inicialmente, seu design foi pensado em torno de um personagem homem
-            musculoso (parecido com o The Rock), que inclusive não seria cego.
+            musculoso, que inclusive não seria cego.
 
             Também foi pensado como uma espécie de interesse amoroso de Katara.
 
-            Porém, felizmente, esta ideia foi descartada e repensada,
-            nos trazendo a personagem icônica que conhecemos hoje.
+            Porém, essa ideia foi descartada e repensada, nos trazendo a personagem
+            icônica que conhecemos hoje.
         </p>
 
-        <p class="flex">
+        <div class="flex">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHLP_bFoKTd1AK04Z_RD1c30Rv1VOzr_1YbQ&s" alt="Toph Beifong">
 
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHLP_bFoKTd1AK04Z_RD1c30Rv1VOzr_1YbQ&s" alt="Toph Beifong" loading="lazy">
+            <div>
+                No Reino da Terra, mesmo fazendo parte de uma família rica e de muito
+                status, Toph nunca se orgulhou e nunca deu importância a esses títulos.
 
-            No Reino da Terra, mesmo que em uma família rica e de muito status
-            dentro do reino, Toph nunca se orgulhou e nunca deu importância a esses status.
+                <br><br>
 
-            <br><br>
+                Por conta de sua deficiência visual, era subestimada por todos à sua
+                volta, inclusive seus pais.
 
-            Por conta de sua deficiência visual, era subestimada por todos à sua volta,
-            inclusive seus pais.
+                Ela foi treinada pelos dobradores originais de terra, as toupeiras-texugo.
 
-            Ela foi treinada pelos dobradores originais de terra, as toupeiras-texugo.
+                <br><br>
 
-            <br><br>
-
-            Toph passava seu tempo em torneios de lutas ilegais de dobradores de terra,
-            onde venceu todos os seus oponentes e se consagrou uma grande lutadora.
-
-            Ali crescia quem seria a maior dobradora de terra da história.
-
-        </p>
-
+                Toph passava seu tempo em torneios de luta de dobradores de terra,
+                onde venceu seus oponentes e se consagrou uma grande lutadora.
+            </div>
+        </div>
     </section>
 
-    <!-- SEÇÃO: LINHA DO TEMPO -->
-    <section>
-
-        <h2 id="LinhaDoTempo" class="titulo-secao">Linha do Tempo</h2>
-
-        <ol class="linha-tempo">
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Infância na família Beifong</h3>
-                <p>Rica e subestimada por todos, inclusive pelos pais.</p>
-                <p class="detalhe-evento">Mesmo com todo o status da família, Toph nunca ligou para isso e foi treinada pelas toupeiras-texugo.</p>
-            </li>
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Torneios de dobra de terra</h3>
-                <p>Vence todos os oponentes e se torna campeã invicta.</p>
-                <p class="detalhe-evento">Em A Bandida Cega (Livro 2, Ep. 6), ela é apresentada como a campeã invicta do Torneio de Dobra de Terra.</p>
-            </li>
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Time Avatar</h3>
-                <p>Entra para o grupo e ensina dobra de terra a Aang.</p>
-                <p class="detalhe-evento">Ela aparece nos Livros 2 e 3 de A Lenda de Aang.</p>
-            </li>
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Invenção da Dobra de Metal</h3>
-                <p>Descobre que dá para dobrar as impurezas do ferro.</p>
-                <p class="detalhe-evento">Em O Guru (Livro 2, Ep. 19), presa em uma cela, ela sente as impurezas do ferro e inventa a Dobra de Metal.</p>
-            </li>
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Academia de Dobra de Metal</h3>
-                <p>Funda a academia para treinar os primeiros dobradores.</p>
-                <p class="detalhe-evento">A trilogia A Promessa mostra a fundação, e a HQ Metalbending Academy foca na rotina de Toph como professora.</p>
-            </li>
-            <li class="evento-tempo" role="button" tabindex="0" aria-expanded="false">
-                <h3>Velhice no Pântano Nebuloso</h3>
-                <p>Reaparece rabugenta e ainda poderosa.</p>
-                <p class="detalhe-evento">Em Korra Sozinha (Livro 4, Ep. 2) e Operação Beifong (Ep. 10), ela luta ao lado da família contra as forças de Kuvira.</p>
-            </li>
-        </ol>
-
-    </section>
-
-    <!-- SEÇÃO: CARACTERÍSTICAS -->
-    <section>
-
+    <section class="revelar">
         <h2 id="Caracteristicas" class="titulo-secao">Características</h2>
 
         <p>
-            Toph é conhecida principalmente por sua cegueira de nascença,
-            mas, além disso, também é conhecida por sua personalidade marcante.
+            Toph é conhecida principalmente por sua cegueira de nascença, mas também
+            por sua personalidade marcante e sua enorme habilidade como dobradora.
         </p>
 
-        <div class="caract-layout">
-            <img class="flex-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxjD3Rfw3dDBS1kWp0vW79F489c397n3lOuykYcJM4t2ZpL32JR3fHVsof&s=10" alt="Toph Beifong" loading="lazy">
+        <div class="caracteristicas-layout">
+            <ul class="ul-flex">
+                <li>Não se importa com o que pensam dela</li>
+                <li>É teimosa e independente</li>
+                <li>Tem um forte senso de justiça e de humor</li>
+                <li>É uma das maiores dobradoras de terra da história</li>
+                <li>Superou os desafios impostos por sua deficiência visual</li>
+                <li>Tem uma relação difícil com sua família</li>
+                <li>É uma personagem complexa e multifacetada</li>
+            </ul>
 
-        <ul class="ul-flex">
-            <li>Não se importa com o que pensam dela</li>
-            <li>É teimosa e independente</li>
-            <li>Tem um forte senso de justiça e de humor</li>
-            <li>É uma das maiores dobradoras de terra da história</li>
-            <li>Superou os desafios impostos por sua deficiência visual</li>
-            <li>Tem uma relação difícil com a sua família</li>
-            <li>É uma personagem complexa e multifacetada</li>
-        </ul>
+            <img
+                class="flex-img"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxjD3Rfw3dDBS1kWp0vW79F489c397n3lOuykYcJM4t2ZpL32JR3fHVsof&s=10"
+                alt="Retrato de Toph Beifong">
         </div>
-
     </section>
 
-    <!-- SEÇÃO: HABILIDADES -->
-    <section>
+    <section id="linha-do-tempo" class="secao-extra revelar">
+        <span class="etiqueta-secao">A JORNADA</span>
+        <h2 class="titulo-secao">Linha do tempo</h2>
+        <p class="texto-intro">Explore os momentos que transformaram Toph em uma das maiores dobradoras de terra.</p>
 
-        <h2 id="Habilidades" class="titulo-secao">Habilidades</h2>
+        <div class="timeline">
 
-        <div class="habilidades">
+            <article class="timeline-item">
+                <span class="timeline-ponto"></span>
 
-            <div class="abas-habilidades" role="tablist">
-                <button class="aba-habilidade ativa" role="tab" aria-selected="true" data-alvo="terra">Dobra de Terra</button>
-                <button class="aba-habilidade" role="tab" aria-selected="false" data-alvo="metal">Dobra de Metal</button>
-                <button class="aba-habilidade" role="tab" aria-selected="false" data-alvo="sismico">Sentido Sísmico</button>
-                <button class="aba-habilidade" role="tab" aria-selected="false" data-alvo="mestres">Toupeiras-texugo</button>
-            </div>
+                <div class="timeline-card">
+                    <button class="timeline-cabecalho" type="button">
+                        <span>
+                            <small>INFÂNCIA</small>
+                            <strong>Aprendendo com as toupeiras-texugo</strong>
+                        </span>
+                        <span class="seta-tempo">⌄</span>
+                    </button>
 
-            <div class="painel-habilidade" id="hab-terra" role="tabpanel">
-                <h3>Dobra de Terra</h3>
-                <p>Toph venceu todos os oponentes dos torneios e é considerada a maior dobradora de terra da história.</p>
-            </div>
-            <div class="painel-habilidade" id="hab-metal" role="tabpanel" hidden>
-                <h3>Dobra de Metal</h3>
-                <p>Presa em uma cela, ela sentiu as impurezas do ferro e inventou uma nova forma de dobra. Depois, fundou a Academia de Dobra de Metal.</p>
-            </div>
-            <div class="painel-habilidade" id="hab-sismico" role="tabpanel" hidden>
-                <h3>Sentido Sísmico</h3>
-                <p>Mesmo cega de nascença, Toph percebe o mundo pelas vibrações da terra. Experimente:</p>
-                <button id="testar-sismico" class="btn-sismico">Testar o Sentido Sísmico</button>
-            </div>
-            <div class="painel-habilidade" id="hab-mestres" role="tabpanel" hidden>
-                <h3>Toupeiras-texugo</h3>
-                <p>Os dobradores originais de terra foram os professores de Toph.</p>
-            </div>
+                    <div class="timeline-conteudo">
+                        <div class="timeline-conteudo-interno">
+                            <div class="timeline-detalhes">
+                                <p>
+                                    Toph encontra seus primeiros mestres e desenvolve
+                                    uma forma própria de perceber o mundo através das
+                                    vibrações do solo.
+                                </p>
+                               <img
+                                    class="timeline-imagem"
+                                    src="https://dafunda.com/wp-content/uploads/2021/10/tumblr_a8b234327ab55ed32dcb3db98289a4ed_d9922f68_1280.jpg"
+                                    alt="Toph criança aprendendo dobra de terra com uma toupeira-texugo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <span class="timeline-ponto"></span>
+
+                <div class="timeline-card">
+                    <button class="timeline-cabecalho" type="button">
+                        <span>
+                            <small>LIVRO 2</small>
+                            <strong>A Bandida Cega</strong>
+                        </span>
+                        <span class="seta-tempo">⌄</span>
+                    </button>
+
+                    <div class="timeline-conteudo">
+                        <div class="timeline-conteudo-interno">
+                            <div class="timeline-detalhes">
+                                <p>
+                                    Toph conhece Aang e seus amigos e passa a integrar
+                                    a equipe do Avatar, mostrando sua força no torneio
+                                    de dobra de terra.
+                                </p>
+                                <img src="https://i.pinimg.com/736x/29/2f/12/292f1238a16736b14b95c2713960ec38.jpg" alt="Toph, a Bandida Cega">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <span class="timeline-ponto"></span>
+
+                <div class="timeline-card">
+                    <button class="timeline-cabecalho" type="button">
+                        <span>
+                            <small>LIVRO 2</small>
+                            <strong>A descoberta da dobra de metal</strong>
+                        </span>
+                        <span class="seta-tempo">⌄</span>
+                    </button>
+
+                    <div class="timeline-conteudo">
+                        <div class="timeline-conteudo-interno">
+                            <div class="timeline-detalhes">
+                                <p>
+                                    Toph percebe as pequenas partículas de terra
+                                    presentes no metal e desenvolve uma nova técnica
+                                    de dobra.
+                                </p>
+                                <img
+                                    class="timeline-imagem"
+                                    src="https://res.cloudinary.com/dc2mnmodm/image/upload/w_600,q_auto,f_auto/v1638664132/e2dzhfyazoolamxjujg0.png"
+                                    alt="Toph descobrindo a dobra de metal dentro da prisão">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <span class="timeline-ponto"></span>
+
+                <div class="timeline-card">
+                    <button class="timeline-cabecalho" type="button">
+                        <span>
+                            <small>ANOS DEPOIS</small>
+                            <strong>Mestra de dobradores</strong>
+                        </span>
+                        <span class="seta-tempo">⌄</span>
+                    </button>
+
+                    <div class="timeline-conteudo">
+                        <div class="timeline-conteudo-interno">
+                            <div class="timeline-detalhes">
+                                <p>
+                                    Toph ajuda a espalhar o conhecimento da dobra
+                                    de metal e influencia uma nova geração de
+                                    dobradores.
+                                </p>
+                                <img src="https://korrasemanal.wordpress.com/wp-content/uploads/2014/10/imagem5-toph.jpg" alt="Toph mais velha">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
         </div>
-
     </section>
 
-    <!-- SEÇÃO: APARIÇÕES -->
-    <section>
-
+    <section class="revelar">
         <h2 id="Aparicoes" class="titulo-secao">Aparições</h2>
+
+        <div class="filtros-aparicoes">
+            <label class="visualmente-oculto" for="busca-aparicoes">Buscar aparições</label>
+            <input id="busca-aparicoes" type="search" placeholder="Buscar episódio, livro ou HQ...">
+
+            <label class="visualmente-oculto" for="filtro-aparicoes">Filtrar categoria</label>
+            <select id="filtro-aparicoes">
+                <option value="todas">Todas as aparições</option>
+                <option value="aang">A Lenda de Aang</option>
+                <option value="korra">A Lenda de Korra</option>
+                <option value="hq">Quadrinhos</option>
+            </select>
+
+            <p id="contagem-aparicoes" aria-live="polite"></p>
+        </div>
 
         <div class="toph-app">
 
-            <!-- A LENDA DE AANG -->
-            <div class="secao">
-
-                <h2>A Lenda de Aang (Livros 2 e 3)</h2>
+            <div class="seção grupo-aparicoes" data-categoria="aang">
+                <h2>A Lenda de Aang</h2>
 
                 <div class="card">
-
-                    <img src="https://i.pinimg.com/736x/29/2f/12/292f1238a16736b14b95c2713960ec38.jpg" class="card-img" alt="Toph no episódio A Bandida Cega" loading="lazy">
-
+                    <img src="https://i.pinimg.com/736x/29/2f/12/292f1238a16736b14b95c2713960ec38.jpg" class="card-img" alt="Toph em A Lenda de Aang">
                     <div class="card-info">
                         <h3>Livro 2, Ep. 6: A Bandida Cega</h3>
-
-                        <p>
-                            Introdução da personagem como a campeã invicta
-                            do Torneio de Dobra de Terra.
-                        </p>
+                        <p>Introdução da personagem como a campeã invicta do Torneio de Dobra de Terra.</p>
                     </div>
-
                 </div>
 
                 <div class="card">
-
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo2ltSgcVfmtbjRPo7gn2zPbUU1UAMyZbzw9QaamH-Cw5WIIkYyRNl_J0&s=10" class="card-img" alt="Toph no episódio O Guru" loading="lazy">
-
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo2ltSgcVfmtbjRPo7gn2zPbUU1UAMyZbzw9QaamH-Cw5WIIkYyRNl_J0&s=10" class="card-img" alt="Toph no Livro 2">
                     <div class="card-info">
                         <h3>Livro 2, Ep. 19: O Guru</h3>
-
-                        <p>
-                            Presa em uma cela, Toph inventa a Dobra de Metal
-                            ao sentir as impurezas do ferro.
-                        </p>
+                        <p>Presa em uma cela, Toph descobre como dobrar metal ao sentir as impurezas do ferro.</p>
                     </div>
-
                 </div>
-
             </div>
 
-            <!-- A LENDA DE KORRA -->
-            <div class="secao">
-
-                <h2>A Lenda de Korra (Livro 4)</h2>
+            <div class="seção grupo-aparicoes" data-categoria="korra">
+                <h2>A Lenda de Korra</h2>
 
                 <div class="card">
-
-                    <img src="https://korrasemanal.wordpress.com/wp-content/uploads/2014/10/imagem5-toph.jpg" class="card-img" alt="Toph idosa no Pântano Nebuloso" loading="lazy">
-
+                    <img src="https://korrasemanal.wordpress.com/wp-content/uploads/2014/10/imagem5-toph.jpg" class="card-img" alt="Toph em A Lenda de Korra">
                     <div class="card-info">
                         <h3>Livro 4, Ep. 2: Korra Sozinha</h3>
-
-                        <p>
-                            Toph reaparece como uma idosa rabugenta
-                            vivendo no Pântano Nebuloso.
-                        </p>
+                        <p>Toph reaparece como uma idosa vivendo no Pântano Nebuloso.</p>
                     </div>
-
                 </div>
 
                 <div class="card">
-
-                    <img src="https://i.pinimg.com/736x/18/9c/b8/189cb889397755ed3ea0be6cdf211020.jpg" class="card-img" alt="Toph e sua família no episódio Operação Beifong" loading="lazy">
-
+                    <img src="https://i.pinimg.com/736x/18/9c/b8/189cb889397755ed3ea0be6cdf211020.jpg" class="card-img" alt="Toph e sua família">
                     <div class="card-info">
                         <h3>Livro 4, Ep. 10: Operação Beifong</h3>
-
-                        <p>
-                            Luta ao lado de sua família para resgatar
-                            seus netos das forças de Kuvira.
-                        </p>
+                        <p>Luta ao lado de sua família para resgatar seus netos das forças de Kuvira.</p>
                     </div>
-
                 </div>
-
             </div>
 
-            <!-- HISTÓRIAS EM QUADRINHOS -->
-            <div class="secao">
-
-                <h2>Histórias em Quadrinhos (HQs)</h2>
+            <div class="seção grupo-aparicoes" data-categoria="hq">
+                <h2>Histórias em Quadrinhos</h2>
 
                 <div class="card">
-
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM2wIYmRHqQrO6LPrU5wev_3IX1zlYeYUZhKYjNs24Qp2oNSuRa8jWH7_r&s=10" class="card-img" alt="Imagem da trilogia A Promessa" loading="lazy">
-
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM2wIYmRHqQrO6LPrU5wev_3IX1zlYeYUZhKYjNs24Qp2oNSuRa8jWH7_r&s=10" class="card-img" alt="Toph nos quadrinhos">
                     <div class="card-info">
                         <h3>Trilogia: A Promessa</h3>
-
-                        <p>
-                            Toph funda a Academia de Dobra de Metal
-                            para treinar os primeiros dobradores.
-                        </p>
+                        <p>Toph funda a Academia de Dobra de Metal para treinar novos dobradores.</p>
                     </div>
-
                 </div>
 
                 <div class="card">
-
-                    <img src="https://external-preview.redd.it/news-avatar-the-last-airbender-toph-beifongs-metalbending-v0-O2LEviqnOXsuWuKeHarWCTw3JFkqC6CY86mcEfcd6jQ.jpg?auto=webp&s=8f6959b50a846ba7a06fa0fc3e1a601ed010938e" class="card-img" alt="Imagem da HQ Metalbending Academy" loading="lazy">
-
+                    <img src="https://external-preview.redd.it/news-avatar-the-last-airbender-toph-beifongs-metalbending-v0-O2LEviqnOXsuWuKeHarWCTw3JFkqC6CY86mcEfcd6jQ.jpg?auto=webp&s=8f6959b50a846ba7a06fa0fc3e1a601ed010938e" class="card-img" alt="Toph na Metalbending Academy">
                     <div class="card-info">
                         <h3>HQ Solo: Metalbending Academy</h3>
-
-                        <p>
-                            Focada na rotina de Toph como professora
-                            e no tédio que a leva a novas aventuras.
-                        </p>
+                        <p>Mostra a rotina de Toph como professora e suas novas aventuras.</p>
                     </div>
-
                 </div>
-
             </div>
 
         </div>
-
     </section>
 
-    <!-- SEÇÃO: IMPORTÂNCIA -->
-    <section>
+    <section id="curiosidades" class="secao-extra revelar">
+        <span class="etiqueta-secao">DETALHES EXTRAS</span>
+        <h2 class="titulo-secao">Curiosidades</h2>
+        <p class="texto-intro">Clique nas perguntas para revelar as respostas.</p>
 
+        <div class="lista-curiosidades">
+            <details>
+                <summary>Quem ensinou Toph a dobrar terra?</summary>
+                <p>As toupeiras-texugo, consideradas as primeiras dobradoras de terra.</p>
+            </details>
+
+            <details>
+                <summary>Como Toph percebe o que acontece ao seu redor?</summary>
+                <p>Ela interpreta as vibrações que chegam ao solo por meio de seu Sentido Sísmico.</p>
+            </details>
+
+            <details>
+                <summary>Por que a dobra de metal é tão importante?</summary>
+                <p>A descoberta de Toph abriu caminho para o desenvolvimento e o ensino dessa técnica a outras pessoas.</p>
+            </details>
+        </div>
+    </section>
+
+    <section id="quiz" class="secao-extra revelar">
+        <span class="etiqueta-secao">TESTE SEUS CONHECIMENTOS</span>
+        <h2 class="titulo-secao">Quiz da Toph</h2>
+        <p class="texto-intro">Será que você conhece mesmo a maior dobradora de terra? Responda às cinco perguntas!</p>
+
+        <div class="quiz-toph">
+            <div class="quiz-banner">
+                <div>
+                    <h3>Desafio da Bandida Cega</h3>
+                    <p>Mostre que você conhece a história, as habilidades e as aventuras de Toph!</p>
+                </div>
+                <img src="https://i.pinimg.com/736x/29/2f/12/292f1238a16736b14b95c2713960ec38.jpg" alt="Toph Beifong">
+            </div>
+
+            <form id="quiz-toph">
+                <fieldset>
+                    <legend>1. Qual elemento Toph dobra?</legend>
+                    <label><input type="radio" name="q1" value="a"> Água</label>
+                    <label><input type="radio" name="q1" value="b"> Terra</label>
+                    <label><input type="radio" name="q1" value="c"> Fogo</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>2. Quais animais ensinaram Toph?</legend>
+                    <label><input type="radio" name="q2" value="a"> Dragões</label>
+                    <label><input type="radio" name="q2" value="b"> Bisões voadores</label>
+                    <label><input type="radio" name="q2" value="c"> Toupeiras-texugo</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>3. Qual técnica Toph ajudou a desenvolver?</legend>
+                    <label><input type="radio" name="q3" value="a"> Dobra de metal</label>
+                    <label><input type="radio" name="q3" value="b"> Dobra de sangue</label>
+                    <label><input type="radio" name="q3" value="c"> Dobra de relâmpago</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>4. Em qual série Toph reaparece mais velha?</legend>
+                    <label><input type="radio" name="q4" value="a"> A Lenda de Korra</label>
+                    <label><input type="radio" name="q4" value="b"> A Lenda de Aang</label>
+                    <label><input type="radio" name="q4" value="c"> Nenhuma</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>5. Como se chama sua habilidade de perceber vibrações do solo?</legend>
+                    <label><input type="radio" name="q5" value="a"> Visão espiritual</label>
+                    <label><input type="radio" name="q5" value="b"> Sentido Sísmico</label>
+                    <label><input type="radio" name="q5" value="c"> Bússola da terra</label>
+                </fieldset>
+
+                <div class="acoes-quiz">
+                    <button type="submit">Ver meu resultado</button>
+                    <button type="reset" class="botao-reset">Refazer quiz</button>
+                </div>
+
+                <p id="resultado-quiz" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="revelar">
         <h2 id="Importancia" class="titulo-secao">Importância</h2>
 
         <p>
             Toph é uma personagem de grande importância dentro do universo de Avatar,
-            tanto por sua força e habilidades, mas também por conta de sua deficiência
+            tanto por sua força e habilidades quanto por conta de sua deficiência
             visual, que a torna uma personagem única e inspiradora.
         </p>
 
         <div class="giff-container">
-
-            <img src="https://i.pinimg.com/originals/82/f8/f7/82f8f707fcd44fef9e1f0b18763a0a9d.gif" class="giff-container-img" alt="Toph Beifong em animação" loading="lazy">
+            <img src="https://i.pinimg.com/originals/82/f8/f7/82f8f707fcd44fef9e1f0b18763a0a9d.gif" class="giff-container-img" alt="Animação de Toph Beifong">
 
             <div class="conteudo-giff">
+                Ela é um exemplo de coragem e determinação.
 
-                Ela é um exemplo de superação e de coragem.
+                <br><br>
+
                 A cegueira de Toph não a impediu de se tornar uma das maiores
                 dobradoras de terra da história.
 
-                Ela é um exemplo de como as pessoas podem ser fortes e capazes,
-                mesmo enfrentando desafios e limitações.
+                <br><br>
 
-                Por isso, é considerada uma das melhores e mais icônicas personagens
-                da saga, sendo amada por muitos fãs ao redor do mundo.
+                Ela mostra que as pessoas podem desenvolver suas capacidades,
+                superar desafios e alcançar grandes feitos.
 
-                E vem sendo uma inspiração para muitas pessoas, mostrando que
-                a deficiência não é um obstáculo para alcançar grandes feitos
-                e ser uma pessoa incrível.
+                <br><br>
 
+                Por isso, é considerada uma das personagens mais icônicas da saga
+                e uma inspiração para muitos fãs.
             </div>
-
         </div>
-
     </section>
 
-    <!-- VOLTAR AO TOPO -->
-    <button id="voltar-topo" title="Voltar ao topo" aria-label="Voltar ao topo">
-        ↑
-    </button>
+    <button id="voltar-topo" type="button" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
 
-    <!-- MODAL DOS CARDS -->
     <div class="modal fade" id="modalCard" tabindex="-1" aria-hidden="true">
-
         <div class="modal-dialog modal-dialog-centered">
-
             <div class="modal-content modal-toph">
 
                 <div class="modal-header">
-
-                    <h5 class="modal-title" id="modalTitulo">
-                        Título
-                    </h5>
-
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Fechar">
-                    </button>
-
+                    <h5 class="modal-title" id="modalTitulo">Título</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
 
                 <div class="modal-body">
-
                     <img id="modalImagem" src="" alt="" class="modal-img">
-
-                    <small id="modalOrigem" class="d-block mt-2"></small>
-
                     <p id="modalDescricao"></p>
-
                 </div>
 
                 <div class="modal-footer">
-
-                    <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                        Fechar
-                    </button>
-
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                 </div>
 
             </div>
-
         </div>
-
     </div>
 
-    <!-- RODAPÉ -->
-    <footer>
-
+    <footer class="rodape">
         <p>
-            Feito por: Holosback Sierra
+            Projeto desenvolvido por Pedro Henrique Holosback Sierra
             <br>
-            ETEC Bento Quirino/PW
+            ETEC Bento Quirino • Programação Web
             <br>
-            E-mail: TophBEIFONG@gmail.com
+            <span id="ano-atual">2026</span>
             <br>
-            Contato: (10) 4002-8922
-            <br>
-
-            <img class="footer-img" src="https://i.pinimg.com/736x/f7/e3/7b/f7e37bfd776fe5a0aa675f9efebc9b40.jpg" alt="Toph Beifong" loading="lazy">
-
+            <img src="https://i.pinimg.com/736x/f7/e3/7b/f7e37bfd776fe5a0aa675f9efebc9b40.jpg" alt="Toph Beifong">
         </p>
-
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

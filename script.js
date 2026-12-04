@@ -1,10 +1,12 @@
 
+const $ = (seletor, elemento = document) => elemento.querySelector(seletor);
+const $$ = (seletor, elemento = document) => [...elemento.querySelectorAll(seletor)];
+
 function limitarPorFrame(funcao) {
     let aguardando = false;
 
     return () => {
         if (aguardando) return;
-
         aguardando = true;
 
         requestAnimationFrame(() => {
@@ -14,104 +16,88 @@ function limitarPorFrame(funcao) {
     };
 }
 
+const elementosEntrada = $$("section, .secao-extra, .sentido-sismico, footer");
 
-/* ========================================
-   1. ANIMAÇÕES DE ENTRADA
-======================================== */
-
-const elementosEntrada = document.querySelectorAll(
-    'section, .secao, .card, .sentido-sismico'
-);
-
-if ('IntersectionObserver' in window) {
+if ("IntersectionObserver" in window) {
     const observador = new IntersectionObserver((entradas) => {
         entradas.forEach((entrada) => {
             if (entrada.isIntersecting) {
-                entrada.target.classList.add('visivel');
+                entrada.target.classList.add("visivel");
                 observador.unobserve(entrada.target);
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
 
     elementosEntrada.forEach((elemento) => {
-        elemento.classList.add('revelar');
+        elemento.classList.add("revelar");
         observador.observe(elemento);
     });
 } else {
-    elementosEntrada.forEach((elemento) => {
-        elemento.classList.add('visivel');
-    });
+    elementosEntrada.forEach((elemento) => elemento.classList.add("visivel"));
 }
 
-
-/* ========================================
-   2. BARRA DE PROGRESSO
-======================================== */
-
-const barraProgresso = document.getElementById('barra-progresso');
+const barraProgresso = $("#barra-progresso");
 
 function atualizarProgresso() {
     if (!barraProgresso) return;
 
-    const alturaTotal =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+    const altura = document.documentElement.scrollHeight - window.innerHeight;
+    const progresso = altura > 0 ? (window.scrollY / altura) * 100 : 0;
 
-    const porcentagem = alturaTotal > 0
-        ? (window.scrollY / alturaTotal) * 100
-        : 0;
-
-    barraProgresso.style.width = porcentagem + '%';
+    barraProgresso.style.width = `${progresso}%`;
 }
 
-const atualizarProgressoSuave = limitarPorFrame(atualizarProgresso);
-
-window.addEventListener('scroll', atualizarProgressoSuave, { passive: true });
-window.addEventListener('resize', atualizarProgressoSuave);
+window.addEventListener("scroll", limitarPorFrame(atualizarProgresso), { passive: true });
+window.addEventListener("resize", atualizarProgresso);
 atualizarProgresso();
 
+const botaoTopo = $("#voltar-topo");
 
-/* ========================================
-   3. CARDS INTERATIVOS
-======================================== */
+if (botaoTopo) {
+    function atualizarBotaoTopo() {
+        botaoTopo.classList.toggle("visivel", window.scrollY > 350);
+    }
 
-const cards = document.querySelectorAll('.toph-app .card');
-const modalElemento = document.getElementById('modalCard');
+    window.addEventListener("scroll", limitarPorFrame(atualizarBotaoTopo), { passive: true });
+    atualizarBotaoTopo();
+
+    botaoTopo.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+const cards = $$(".toph-app .card");
+const modalElemento = $("#modalCard");
 
 if (modalElemento && window.bootstrap?.Modal) {
-    const modalBootstrap =
-        bootstrap.Modal.getOrCreateInstance(modalElemento);
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
 
     cards.forEach((card) => {
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "Abrir detalhes");
 
         function abrirCard() {
-            const titulo =
-                card.querySelector('h3')?.textContent.trim() || '';
+            const titulo = $("h3", card)?.textContent.trim() || "";
+            const descricao = $("p", card)?.textContent.trim() || "";
+            const imagem = $("img", card);
+            const grupo = card.closest(".grupo-aparicoes");
+            const tituloGrupo = $("h2", grupo)?.textContent.trim() || "";
 
-            const descricao =
-                card.querySelector('p')?.textContent.trim() || '';
+            $("#modalTitulo").textContent = titulo;
+            $("#modalDescricao").textContent = `${tituloGrupo} — ${descricao}`;
 
-            const imagem = card.querySelector('img');
-
-            document.getElementById('modalTitulo').textContent = titulo;
-            document.getElementById('modalDescricao').textContent = descricao;
-            document.getElementById('modalOrigem').textContent =
-                card.closest('.secao')?.querySelector('h2')?.textContent.trim() || '';
-
-            const imagemModal = document.getElementById('modalImagem');
-
-            imagemModal.src = imagem ? imagem.src : '';
+            const imagemModal = $("#modalImagem");
+            imagemModal.src = imagem?.src || "";
             imagemModal.alt = titulo;
 
-            modalBootstrap.show();
+            modal.show();
         }
 
-        card.addEventListener('click', abrirCard);
+        card.addEventListener("click", abrirCard);
 
-        card.addEventListener('keydown', (evento) => {
-            if (evento.key === 'Enter' || evento.key === ' ') {
+        card.addEventListener("keydown", (evento) => {
+            if (evento.key === "Enter" || evento.key === " ") {
                 evento.preventDefault();
                 abrirCard();
             }
@@ -119,339 +105,332 @@ if (modalElemento && window.bootstrap?.Modal) {
     });
 }
 
+const itensTempo = $$(".timeline-item");
 
-/* ========================================
-   4. SENTIDO SÍSMICO
-======================================== */
+itensTempo.forEach((item) => {
+    const botao = $(".timeline-cabecalho", item);
+    const conteudo = $(".timeline-conteudo", item);
 
-const botaoSismico = document.getElementById('ativar-sismico');
-const camadaSismica = document.getElementById('efeito-sismico');
+    if (!botao || !conteudo) return;
 
-let modoSismicoAtivo = false;
-let intervaloOndas = null;
-let temporizadorSismico = null;
+    botao.setAttribute("aria-expanded", "false");
 
-const DURACAO_MODO = 8000;
-const DURACAO_ONDA = 2600;
-const INTERVALO_ENTRE_ONDAS = 800;
-const DURACAO_BRILHO = 1000;
+    botao.addEventListener("click", () => {
+        const vaiAbrir = !item.classList.contains("ativo");
 
-const seletoresDetectaveis = [
-    'header',
-    'nav',
-    '.sentido-sismico',
-    'section > h2',
-    'section > p',
-    '.centralizar',
-    '.flex',
-    '.flex-img',
-    '.ul-flex',
-    '.secao > h2',
-    '.card',
-    '.evento-tempo',
-    '.aba-habilidade',
-    '.painel-habilidade',
-    '.giff-container',
-    'footer'
-].join(', ');
+        itensTempo.forEach((outroItem) => {
+            outroItem.classList.remove("ativo");
 
-let temporizadoresPendentes = new Set();
-let temporizadoresBrilho = new Map();
+            const outroBotao = $(".timeline-cabecalho", outroItem);
+            if (outroBotao) outroBotao.setAttribute("aria-expanded", "false");
+        });
 
+        if (vaiAbrir) {
+            item.classList.add("ativo");
+            botao.setAttribute("aria-expanded", "true");
+        }
+    });
+});
 
-function agendar(callback, atraso) {
-    const id = setTimeout(() => {
-        temporizadoresPendentes.delete(id);
-        callback();
-    }, Math.max(0, atraso));
+const buscaAparicoes = $("#busca-aparicoes");
+const filtroAparicoes = $("#filtro-aparicoes");
+const gruposAparicoes = $$(".grupo-aparicoes");
+const contagemAparicoes = $("#contagem-aparicoes");
 
-    temporizadoresPendentes.add(id);
-    return id;
-}
+function filtrarAparicoes() {
+    if (!gruposAparicoes.length) return;
 
+    const termo = buscaAparicoes?.value.trim().toLocaleLowerCase("pt-BR") || "";
+    const categoria = filtroAparicoes?.value || "todas";
+    let total = 0;
 
-function destacarElemento(elemento) {
-    if (!modoSismicoAtivo || !elemento.isConnected) return;
+    gruposAparicoes.forEach((grupo) => {
+        const categoriaGrupo = grupo.dataset.categoria || "todas";
+        const correspondeCategoria = categoria === "todas" || categoria === categoriaGrupo;
+        let cardsVisiveis = 0;
 
-    elemento.classList.add('elemento-detectado');
+        $$(".card", grupo).forEach((card) => {
+            const texto = card.textContent.toLocaleLowerCase("pt-BR");
+            const correspondeTexto = texto.includes(termo);
+            const visivel = correspondeCategoria && correspondeTexto;
 
-    const anterior = temporizadoresBrilho.get(elemento);
+            card.hidden = !visivel;
+            if (visivel) cardsVisiveis++;
+        });
 
-    if (anterior !== undefined) {
-        clearTimeout(anterior);
-        temporizadoresPendentes.delete(anterior);
-    }
+        grupo.hidden = cardsVisiveis === 0;
+        total += cardsVisiveis;
+    });
 
-    const novoTemporizador = agendar(() => {
-        elemento.classList.remove('elemento-detectado');
-        temporizadoresBrilho.delete(elemento);
-    }, DURACAO_BRILHO);
-
-    temporizadoresBrilho.set(elemento, novoTemporizador);
-}
-
-
-/* SOM: batida grave sintetizada com Web Audio */
-
-let audioCtx = null;
-let somLigado = true;
-
-function tocarBatida(forca) {
-    if (!somLigado) return;
-
-    try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const t = audioCtx.currentTime;
-        const oscilador = audioCtx.createOscillator();
-        const ganho = audioCtx.createGain();
-
-        oscilador.type = 'sine';
-        oscilador.frequency.setValueAtTime(110, t);
-        oscilador.frequency.exponentialRampToValueAtTime(38, t + 0.4);
-
-        ganho.gain.setValueAtTime(forca, t);
-        ganho.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
-
-        oscilador.connect(ganho).connect(audioCtx.destination);
-        oscilador.start(t);
-        oscilador.stop(t + 0.6);
-    } catch (erro) {
-        /* sem áudio disponível: segue sem som */
+    if (contagemAparicoes) {
+        contagemAparicoes.textContent = `${total} ${total === 1 ? "aparição encontrada" : "aparições encontradas"}`;
     }
 }
 
-const botaoSom = document.getElementById('som-sismico');
+buscaAparicoes?.addEventListener("input", filtrarAparicoes);
+filtroAparicoes?.addEventListener("change", filtrarAparicoes);
+filtrarAparicoes();
 
-if (botaoSom) {
-    botaoSom.addEventListener('click', () => {
-        somLigado = !somLigado;
-        botaoSom.textContent = somLigado ? '🔊 Som ligado' : '🔇 Som desligado';
-        botaoSom.setAttribute('aria-pressed', String(somLigado));
+const quiz = $("#quiz-toph");
+const resultadoQuiz = $("#resultado-quiz");
+
+if (quiz && resultadoQuiz) {
+    const respostas = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "a",
+        q5: "b"
+    };
+
+    quiz.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+
+        let pontos = 0;
+        let respondidas = 0;
+
+        Object.entries(respostas).forEach(([pergunta, resposta]) => {
+            const marcada = $(`input[name="${pergunta}"]:checked`, quiz);
+
+            if (marcada) {
+                respondidas++;
+                if (marcada.value === resposta) pontos++;
+            }
+        });
+
+        if (respondidas < 5) {
+            resultadoQuiz.classList.remove("resultado-visivel");
+            resultadoQuiz.textContent = `Faltam ${5 - respondidas} pergunta(s). Responda todas para descobrir sua pontuação!`;
+            return;
+        }
+
+        let mensagem = "";
+
+        if (pontos === 5) {
+            mensagem = "Sensacional! Você tem o Sentido Sísmico da própria Toph!";
+        } else if (pontos >= 3) {
+            mensagem = "Muito bem! Você conhece bastante sobre a maior dobradora de terra!";
+        } else {
+            mensagem = "Continue explorando o site e tente novamente. Toph acredita no seu potencial!";
+        }
+
+        resultadoQuiz.classList.add("resultado-visivel");
+        resultadoQuiz.innerHTML = `
+            <strong>Você acertou ${pontos} de 5 perguntas!</strong>
+            <p>${mensagem}</p>
+            <img src="https://i.pinimg.com/736x/18/9c/b8/189cb889397755ed3ea0be6cdf211020.jpg" alt="Toph Beifong">
+        `;
+    });
+
+    quiz.addEventListener("reset", () => {
+        resultadoQuiz.textContent = "";
+        resultadoQuiz.classList.remove("resultado-visivel");
     });
 }
 
+const botaoSismico = $("#ativar-sismico");
+const botaoSom = $("#som-sismico");
+const camadaSismica = $("#efeito-sismico");
 
-/* CRIAR ONDAS */
+let modoSismicoAtivo = false;
+let somLigado = true;
+let intervaloOndas = null;
+let temporizadorModo = null;
+let audioContexto = null;
 
-function criarOnda(
-    x = Math.random() * window.innerWidth,
-    y = Math.random() * window.innerHeight,
-    vibrar = false
-) {
+const DURACAO_MODO = 12000;
+const INTERVALO_ONDAS = 1100;
+const DURACAO_ONDA = 2300;
+
+function iniciarAudio() {
+    if (!audioContexto) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return null;
+        audioContexto = new AudioContext();
+    }
+
+    if (audioContexto.state === "suspended") {
+        audioContexto.resume();
+    }
+
+    return audioContexto;
+}
+
+function tocarBatida(intensidade = 1) {
+    if (!somLigado) return;
+
+    const contexto = iniciarAudio();
+    if (!contexto) return;
+
+    const agora = contexto.currentTime;
+    const oscilador = contexto.createOscillator();
+    const volume = contexto.createGain();
+
+    oscilador.type = "sine";
+    oscilador.frequency.setValueAtTime(95, agora);
+    oscilador.frequency.exponentialRampToValueAtTime(38, agora + 0.32);
+
+    volume.gain.setValueAtTime(0.0001, agora);
+    volume.gain.exponentialRampToValueAtTime(0.22 * intensidade, agora + 0.025);
+    volume.gain.exponentialRampToValueAtTime(0.0001, agora + 0.48);
+
+    oscilador.connect(volume);
+    volume.connect(contexto.destination);
+
+    oscilador.start(agora);
+    oscilador.stop(agora + 0.5);
+}
+
+botaoSom?.addEventListener("click", () => {
+    somLigado = !somLigado;
+    botaoSom.textContent = somLigado ? "🔊 Som ligado" : "🔇 Som desligado";
+    botaoSom.setAttribute("aria-pressed", String(somLigado));
+});
+
+const seletoresDetectaveis = [
+    "header",
+    "nav",
+    ".sentido-sismico",
+    "section h2",
+    ".timeline-card",
+    ".card",
+    ".ul-flex li",
+    ".giff-container",
+    "footer"
+].join(",");
+
+const temporizadoresBrilho = new Set();
+
+function destacarElemento(elemento, atraso) {
+    const temporizador = setTimeout(() => {
+        if (modoSismicoAtivo && elemento.isConnected) {
+            elemento.classList.add("elemento-detectado");
+
+            const fim = setTimeout(() => {
+                elemento.classList.remove("elemento-detectado");
+                temporizadoresBrilho.delete(fim);
+            }, 750);
+
+            temporizadoresBrilho.add(fim);
+        }
+    }, atraso);
+
+    temporizadoresBrilho.add(temporizador);
+}
+
+function criarOnda(x = window.innerWidth / 2, y = window.innerHeight / 2, toque = false) {
     if (!modoSismicoAtivo || !camadaSismica) return;
+
+    const onda = document.createElement("div");
+    onda.className = "onda-sismica";
+    onda.style.left = `${x}px`;
+    onda.style.top = `${y}px`;
+    onda.style.animationDuration = `${DURACAO_ONDA}ms`;
 
     const largura = window.innerWidth;
     const altura = window.innerHeight;
 
-    /* vibração no celular quando o visitante "bate o pé" */
-    if (vibrar && navigator.vibrate) navigator.vibrate(40);
-
-    tocarBatida(vibrar ? 0.6 : 0.3);
-
-    const onda = document.createElement('div');
-
-    onda.className = 'onda-sismica';
-    onda.style.left = x + 'px';
-    onda.style.top = y + 'px';
-    onda.style.animationDuration = DURACAO_ONDA + 'ms';
-
-    const maiorDistancia = Math.max(
+    const distanciaMaxima = Math.max(
         Math.hypot(x, y),
         Math.hypot(largura - x, y),
         Math.hypot(x, altura - y),
         Math.hypot(largura - x, altura - y)
     );
 
-    onda.style.setProperty(
-        '--escala-final',
-        Math.max(1, maiorDistancia / 50)
-    );
-
+    onda.style.setProperty("--escala-final", Math.max(1, distanciaMaxima / 45));
     camadaSismica.appendChild(onda);
 
-    const elementos = document.querySelectorAll(seletoresDetectaveis);
+    tocarBatida(toque ? 1.2 : 0.75);
 
-    elementos.forEach((elemento) => {
+    if (toque && "vibrate" in navigator) {
+        navigator.vibrate?.([35, 25, 45]);
+    }
+
+    $$(seletoresDetectaveis).forEach((elemento) => {
         const retangulo = elemento.getBoundingClientRect();
 
-        if (retangulo.width === 0 || retangulo.height === 0) return;
+        if (!retangulo.width || !retangulo.height) return;
 
         const centroX = retangulo.left + retangulo.width / 2;
         const centroY = retangulo.top + retangulo.height / 2;
+        const distancia = Math.hypot(centroX - x, centroY - y);
+        const atraso = (distancia / Math.max(distanciaMaxima, 1)) * DURACAO_ONDA;
 
-        const distancia = Math.hypot(
-            centroX - x,
-            centroY - y
-        );
-
-        const atraso = maiorDistancia > 0
-            ? (distancia / maiorDistancia) * DURACAO_ONDA
-            : 0;
-
-        agendar(() => {
-            destacarElemento(elemento);
-        }, atraso);
+        destacarElemento(elemento, atraso);
     });
 
-    onda.addEventListener('animationend', () => {
-        onda.remove();
-    }, { once: true });
+    onda.addEventListener("animationend", () => onda.remove(), { once: true });
 }
-
-
-/* DESATIVAR SENTIDO SÍSMICO */
 
 function desativarSismico() {
     modoSismicoAtivo = false;
 
     clearInterval(intervaloOndas);
-    clearTimeout(temporizadorSismico);
+    clearTimeout(temporizadorModo);
 
     intervaloOndas = null;
-    temporizadorSismico = null;
+    temporizadorModo = null;
 
-    temporizadoresPendentes.forEach((id) => {
-        clearTimeout(id);
-    });
-
-    temporizadoresPendentes.clear();
+    temporizadoresBrilho.forEach((id) => clearTimeout(id));
     temporizadoresBrilho.clear();
 
-    document.body.classList.remove('modo-sismico');
+    document.body.classList.remove("modo-sismico");
+    $$(".elemento-detectado").forEach((elemento) => elemento.classList.remove("elemento-detectado"));
 
-    document.querySelectorAll('.elemento-detectado').forEach((elemento) => {
-        elemento.classList.remove('elemento-detectado');
-    });
+    camadaSismica?.replaceChildren();
 
-    camadaSismica.replaceChildren();
+    if (botaoSismico) {
+        botaoSismico.classList.remove("ativo");
+        botaoSismico.textContent = "Ativar Sentido Sísmico";
+        botaoSismico.setAttribute("aria-pressed", "false");
+    }
 
-    botaoSismico.classList.remove('ativo');
-    botaoSismico.textContent = 'Ativar Sentido Sísmico';
-    botaoSismico.setAttribute('aria-pressed', 'false');
+    if ("vibrate" in navigator) navigator.vibrate?.(0);
 }
 
+function ativarSismico() {
+    if (!botaoSismico || !camadaSismica) return;
 
-/* ATIVAR SENTIDO SÍSMICO */
+    if (modoSismicoAtivo) {
+        desativarSismico();
+        return;
+    }
 
-if (botaoSismico && camadaSismica) {
-    botaoSismico.addEventListener('click', () => {
+    iniciarAudio();
+    modoSismicoAtivo = true;
 
-        if (modoSismicoAtivo) {
-            desativarSismico();
-            return;
-        }
+    document.body.classList.add("modo-sismico");
+    botaoSismico.classList.add("ativo");
+    botaoSismico.textContent = "Desativar Sentido Sísmico";
+    botaoSismico.setAttribute("aria-pressed", "true");
 
-        modoSismicoAtivo = true;
+    criarOnda();
 
-        document.body.classList.add('modo-sismico');
-
-        botaoSismico.classList.add('ativo');
-        botaoSismico.textContent = 'Desativar Sentido Sísmico';
-        botaoSismico.setAttribute('aria-pressed', 'true');
-
-        criarOnda();
-
-        intervaloOndas = setInterval(
-            () => criarOnda(),
-            INTERVALO_ENTRE_ONDAS
+    intervaloOndas = setInterval(() => {
+        criarOnda(
+            Math.random() * window.innerWidth,
+            Math.random() * window.innerHeight
         );
+    }, INTERVALO_ONDAS);
 
-        temporizadorSismico = setTimeout(
-            desativarSismico,
-            DURACAO_MODO
-        );
-    });
+    temporizadorModo = setTimeout(desativarSismico, DURACAO_MODO);
 }
 
+botaoSismico?.addEventListener("click", ativarSismico);
 
-/* CLIQUE/TOQUE CRIA UMA ONDA NO PONTO TOCADO */
-
-document.addEventListener('click', (evento) => {
-    if (!modoSismicoAtivo || evento.target.closest('#ativar-sismico')) return;
-
+document.addEventListener("click", (evento) => {
+    if (!modoSismicoAtivo || evento.target.closest("#ativar-sismico, #som-sismico")) return;
     criarOnda(evento.clientX, evento.clientY, true);
 });
 
-
-/* ========================================
-   5. VOLTAR AO TOPO
-======================================== */
-
-const botaoTopo = document.getElementById('voltar-topo');
-
-if (botaoTopo) {
-
-    function atualizarBotaoTopo() {
-        botaoTopo.classList.toggle(
-            'visivel',
-            window.scrollY > 400
-        );
-    }
-
-    window.addEventListener(
-        'scroll',
-        limitarPorFrame(atualizarBotaoTopo),
-        { passive: true }
-    );
-
-    atualizarBotaoTopo();
-
-    botaoTopo.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
-
-
-/* ========================================
-   6. LINHA DO TEMPO INTERATIVA
-======================================== */
-
-document.querySelectorAll('.evento-tempo').forEach((evento) => {
-    function alternar() {
-        const aberto = evento.classList.toggle('aberto');
-        evento.setAttribute('aria-expanded', String(aberto));
-    }
-
-    evento.addEventListener('click', alternar);
-
-    evento.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            alternar();
+$$(".menu-toph .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const menu = $("#menuToph");
+        if (menu?.classList.contains("show") && window.bootstrap?.Collapse) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
         }
     });
 });
 
-
-/* ========================================
-   7. HABILIDADES (ABAS)
-======================================== */
-
-const abasHabilidade = document.querySelectorAll('.aba-habilidade');
-
-abasHabilidade.forEach((aba) => {
-    aba.addEventListener('click', () => {
-        abasHabilidade.forEach((outra) => {
-            const ativa = outra === aba;
-            outra.classList.toggle('ativa', ativa);
-            outra.setAttribute('aria-selected', String(ativa));
-        });
-
-        document.querySelectorAll('.painel-habilidade').forEach((painel) => {
-            painel.hidden = painel.id !== 'hab-' + aba.dataset.alvo;
-        });
-    });
-});
-
-const botaoTestar = document.getElementById('testar-sismico');
-
-if (botaoTestar && botaoSismico) {
-    botaoTestar.addEventListener('click', () => {
-        if (!modoSismicoAtivo) botaoSismico.click();
-    });
-}
+const anoAtual = $("#ano-atual");
+if (anoAtual) anoAtual.textContent = new Date().getFullYear();
